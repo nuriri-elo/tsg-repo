@@ -7,13 +7,10 @@ use App\Models\Category;
 use App\Models\Faq;
 use Illuminate\Http\Request;
 use App\Models\Gallery;
-use App\Models\HousingOption;
 use App\Models\Page;
 use App\Models\Slider;
 use App\Models\Post;
 use App\Models\Setting;
-use App\Models\Team;
-use App\Models\Testimonial;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -51,7 +48,7 @@ class HomeController extends Controller
         $pages = $this->pages();
         $about = Page::where('title','About Us')->first();
 
-        $latestPosts = Post::where('type', 'blog')->latest()->limit(12)->get();
+        $latestPosts = Post::latest()->limit(12)->get();
 
         $info = Setting::first();
         $faqs = Faq::all();

@@ -16,7 +16,7 @@ class PostController extends Controller
     public function index(Request $request)
     {
         $posts = Post::latest()->paginate(30);
-        $postCategories = Category::orderBy('title', 'asc')->orderBy('type', 'asc')->get();
+        $postCategories = Category::orderBy('title', 'asc')->get();
         $images = Image::orderBy('title', 'asc')->get();
         $details = Setting::first();
         return view('admin.posts', compact('posts', 'images', 'postCategories', 'details'));
@@ -80,7 +80,6 @@ class PostController extends Controller
             $post->tags = $tag;
             $post->status = $status;
             $post->link = $link;
-            $post->type = $request->type;
 
             if($post->save()) {
 
