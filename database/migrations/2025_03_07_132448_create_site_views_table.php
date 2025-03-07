@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('site_views', function (Blueprint $table) {
             $table->id();
+            $table->integer('count')->default('0');
             $table->timestamps();
         });
     }

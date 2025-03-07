@@ -54,10 +54,8 @@ class HomeController extends Controller
         $latestPosts = Post::where('type', 'blog')->latest()->limit(12)->get();
 
         $info = Setting::first();
-        $teams = Team::all();
         $faqs = Faq::all();
-        $testimonials = Testimonial::all();
-        return view('welcome', compact('sliders','gallery','about', 'latestPosts', 'info','pages', 'teams', 'faqs', 'testimonials'));
+        return view('welcome', compact('sliders','gallery','about', 'latestPosts', 'info','pages', 'faqs'));
     }
 
     public function search(Request $request)
@@ -96,10 +94,9 @@ class HomeController extends Controller
     public function housingOption()
     {
         $info = Setting::first();
-        $housingOptions = HousingOption::paginate(15);
         $postCategories = Category::where('type', 'blog')->get();
         $latest = Post::where('type', 'blog')->latest()->limit(12)->get();
-        return view('housing-options', compact('info', 'housingOptions', 'latest', 'postCategories'));
+        return view('housing-options', compact('info', 'latest', 'postCategories'));
     }
 
     public function apply()
