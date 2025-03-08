@@ -26,12 +26,6 @@ Route::controller(HomeController::class)->group(function () {
     Route::post('/contact', 'submitContactForm')->name('contact.submit');
     Route::get('/search', 'search')->name('home.search');
     Route::get('/under-maintenance', 'maintenance')->name('home.maintenance');
-    Route::get('/apply-for-housing', 'apply')->name('home.apply');
-    Route::get('/referral', 'refer')->name('home.referral');
-    Route::post('/submit-apply-form', 'submitApplyForm')->name('apply.submit');
-    Route::post('/submit-referral-form', 'submitReferralForm')->name('referral.submit');
-    Route::get('/housing-options', 'housingOption')->name('home.housing-options');
-    Route::get('/services', 'services')->name('home.services');
 });
 
 Route::post('/subscription', [SubscriptionController::class, 'store'])->name('subscription.store');

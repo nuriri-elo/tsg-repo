@@ -228,14 +228,14 @@ class PostController extends Controller
         // Increment views count
         $post->increment('views');
 
-        $latest = Post::where('type', 'blog')->latest()->limit(12)->get();
+        $latest = Post::latest()->limit(12)->get();
 
-        $previousPost = Post::where('type', 'blog')->where('id', '<', $post->id)->orderBy('id', 'desc')->first();
-        $nextPost = Post::where('type', 'blog')->where('id', '>', $post->id)->orderBy('id')->first();
+        $previousPost = Post::where('id', '<', $post->id)->orderBy('id', 'desc')->first();
+        $nextPost = Post::where('id', '>', $post->id)->orderBy('id')->first();
 
         $details = Setting::first();
 
-        $postCategories = Category::where('type', 'blog')->orderBy('title', 'asc')->get();
+        $postCategories = Category::orderBy('title', 'asc')->get();
         $info = Setting::first();
         return view('view-post', [
             'post' => $post,
@@ -246,42 +246,6 @@ class PostController extends Controller
             'details' => $details,
             'postCategories' => $postCategories,
             'info' => $info
-        ]);
-    }
-
-    public function viewProperty(Request $request)
-    {
-        $link = $request->slug;
-
-        // Check if the post exists
-        $post = Post::where('link', $link)->first();
-
-        if (!$post) {
-            abort(404);
-        }
-
-        $pages = $this->pages();
-        // Increment views count
-        $post->increment('views');
-
-        $posts = Post::orderBy('views', 'asc')->limit(12)->get();
-        $latest = Post::latest()->limit(12)->get();
-        $similarPosts = Post::where('category_id', $post->category_id)->latest()->limit(6)->get();
-
-        $previousPost = Post::where('id', '<', $post->id)->orderBy('id', 'desc')->first();
-        $nextPost = Post::where('id', '>', $post->id)->orderBy('id')->first();
-
-        $info = Setting::first();
-
-        return view('property', [
-            'post' => $post,
-            'posts' => $posts,
-            'latest' => $latest,
-            'previousPost' => $previousPost,
-            'nextPost' => $nextPost,
-            'pages' => $pages,
-            'info' => $info,
-            'similarPosts' => $similarPosts
         ]);
     }
 
@@ -310,33 +274,18 @@ class PostController extends Controller
 
     public function blog(Request $request)
     {
-        $postCategories = Category::where('type', 'blog')->get();
-        // Fetch latest posts
-        $latest = Post::where('type', 'blog')->orderBy('id', 'desc')->limit(12)->get();
-
-        $popular = Post::where('type', 'blog')->orderBy('views', 'desc')->limit(12)->get();
-
-        $posts = Post::where('type', 'blog')->latest()->paginate(30);
-
-        $pages = $this->pages();
-
-        $info = Setting::first();
-
-        return view('blog', compact('posts', 'postCategories', 'latest', 'popular', 'pages', 'info'));
-    }
-
-    public function properties(Request $request)
-    {
         $categories = Category::all();
-
+        // Fetch latest posts
         $latest = Post::orderBy('id', 'desc')->limit(12)->get();
 
-        $properties = Post::latest()->paginate(30);
+        $popular = Post::orderBy('views', 'desc')->limit(12)->get();
+
+        $posts = Post::latest()->paginate(30);
 
         $pages = $this->pages();
 
         $info = Setting::first();
 
-        return view('listing', compact('categories', 'properties', 'categories', 'latest', 'pages', 'info'));
+        return view('blog', compact('posts', 'categories', 'latest', 'popular', 'pages', 'info'));
     }
 }
