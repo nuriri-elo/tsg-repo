@@ -9,14 +9,7 @@
         <nav id="navmenu" class="navmenu">
             <ul>
                 <li><a href="{{ url('/') }}" class="active">Home</a></li>
-                <li class="dropdown"><a href="{{ route('about') }}"><span>About</span> <i
-                            class="bi bi-chevron-down toggle-dropdown"></i></a>
-                    <ul>
-                        <li><a href="{{ route('about') }}">Group Overview</a></li>
-                        <li><a href="boardmembere.html">Board Members</a></li>
-
-                    </ul>
-                </li>
+                <li><a href="{{ route('about') }}">About</a></li>
                 <li class="dropdown"><a href="registrations.html">Group Registration<i
                             class="bi bi-chevron-down toggle-dropdown"></i></a>
                     <ul>
@@ -28,7 +21,7 @@
 
                 <li><a href="individual.html">Individual Registration</a></li>
                 <li><a href="{{ route('faq') }}">Faq</a></li>
-                <li><a href="blog.html">Blog</a></li>
+                <li><a href="{{route('home.blog')}}">Blog</a></li>
                 <li><a href="pbat.html">PBAT Archievements</a></li>
                 <li><a href="{{ route('fg-ministries') }}">FG Ministries</a></li>
             </ul>

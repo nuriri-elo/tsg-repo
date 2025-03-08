@@ -27,7 +27,7 @@
             <li><a href="#">About us</a></li>
             <li><a href="#">Faq</a></li>
             <li><a href="#">PBAT Archievements</a></li>
-            <li><a href="#">Blog</a></li>
+            <li><a href="{{route('home.blog')}}">Blog</a></li>
           </ul>
         </div>
 
@@ -45,7 +45,7 @@
           <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31517.642289464988!2d7.472349584663626!3d9.090589346866098!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104e0a42a5e3f47d%3A0xa5b2f06d94fb9ecb!2sMaitama%2C%20Abuja%2C%20Federal%20Capital%20Territory!5e0!3m2!1sen!2sng!4v1741432332857!5m2!1sen!2sng" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             <a href="https://embedgooglemap.net/124/"></a><br>
             <style>.mapouter{position:relative;text-align:right;height:477px;width:354px;}</style>
-           
+
             <style>.gmap_canvas {overflow:hidden;background:none!important;height:477px;width:354px;}</style>
           </div>
         </div>
