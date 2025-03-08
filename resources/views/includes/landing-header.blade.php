@@ -6,26 +6,25 @@
             <h1 class="sitename">TSG</h1>
         </a>
 
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="{{ url('/') }}" class="active">Home</a></li>
-          <li class="dropdown"><a href="{{ route('about') }}"><span>About</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+        <nav id="navmenu" class="navmenu">
             <ul>
-              <li><a href="{{ route('about') }}">Group Overview</a></li>
-              <li><a href="boardmembere.html">Board Members</a></li>
-            
-            </ul>
-          </li>
-          <ul><li class="dropdown"><a href="registrations.html">Group Registration<i class="bi bi-chevron-down toggle-dropdown"></i></a>
-              <ul> 
-                 <li><a href="nationals.html">National </a></li>
-                 <li><a href="sub-national.html">Sub-National</a></li> 
-                 <li><a href="regions.html">Regions</a></li> 
-                
-              </u>
-            </li>
-          </ul>
+                <li><a href="{{ url('/') }}" class="active">Home</a></li>
+                <li class="dropdown"><a href="{{ route('about') }}"><span>About</span> <i
+                            class="bi bi-chevron-down toggle-dropdown"></i></a>
+                    <ul>
+                        <li><a href="{{ route('about') }}">Group Overview</a></li>
+                        <li><a href="boardmembere.html">Board Members</a></li>
 
+                    </ul>
+                </li>
+                <li class="dropdown"><a href="registrations.html">Group Registration<i
+                            class="bi bi-chevron-down toggle-dropdown"></i></a>
+                    <ul>
+                        <li><a href="nationals.html">National </a></li>
+                        <li><a href="sub-national.html">Sub-National</a></li>
+                        <li><a href="regions.html">Regions</a></li>
+                    </ul>
+                </li>
 
                 <li><a href="individual.html">Individual Registration</a></li>
                 <li><a href="{{ route('faq') }}">Faq</a></li>
