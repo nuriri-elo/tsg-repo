@@ -1,0 +1,70 @@
+<footer id="footer" class="footer dark-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">TSG</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Maitama</p>
+            <p>FCT Abuja</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+2348093387551 </span></p>
+            <p><strong>Email:</strong> <span>info@tinubusupportgroup.com</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Faq</a></li>
+            <li><a href="#">PBAT Archievements</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Registrations</h4>
+          <ul>
+            <li><a href="#">Individual Registration</a></li>
+            <li><a href="#">Group Registration</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12 footer-newsletter">
+          <h4>Find Us On Map</h4>
+          <div class="mapouter"><div class="gmap_canvas">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31517.642289464988!2d7.472349584663626!3d9.090589346866098!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104e0a42a5e3f47d%3A0xa5b2f06d94fb9ecb!2sMaitama%2C%20Abuja%2C%20Federal%20Capital%20Territory!5e0!3m2!1sen!2sng!4v1741432332857!5m2!1sen!2sng" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <a href="https://embedgooglemap.net/124/"></a><br>
+            <style>.mapouter{position:relative;text-align:right;height:477px;width:354px;}</style>
+           
+            <style>.gmap_canvas {overflow:hidden;background:none!important;height:477px;width:354px;}</style>
+          </div>
+        </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">TSQ</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        Designed by <a href="#">JTech</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>

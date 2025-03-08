@@ -2493,3 +2493,35 @@ section,
   color: color-mix(in srgb, var(--default-color), transparent 60%);
   font-size: 14px;
 }
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+
+.main-image {
+  width: 500%; 
+  max-width: 450px; 
+  height: 500px; 
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.card img {
+  height: 150px; 
+  object-fit: cover;
+}
+
+.card {
+  border-radius: 10px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.exco-section {
+  background-color: gray;
+  padding: 60px 0;
+}
