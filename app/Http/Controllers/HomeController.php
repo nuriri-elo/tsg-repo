@@ -44,7 +44,7 @@ class HomeController extends Controller
     {
         $this->updateSiteViews();
         $sliders = Slider::all();
-        $gallery = Gallery::all();
+        $galleries = Gallery::all();
         $pages = $this->pages();
         $about = Page::where('title','About Us')->first();
 
@@ -52,7 +52,7 @@ class HomeController extends Controller
 
         $info = Setting::first();
         $faqs = Faq::all();
-        return view('welcome', compact('sliders','gallery','about', 'latestPosts', 'info','pages', 'faqs'));
+        return view('welcome', compact('sliders','galleries','about', 'latestPosts', 'info','pages', 'faqs'));
     }
 
     public function search(Request $request)
