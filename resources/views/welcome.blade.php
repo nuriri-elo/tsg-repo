@@ -115,79 +115,35 @@
 
                 <div class="row gy-4">
 
-                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
-                        <div class="service-item d-flex position-relative h-100">
-                            <i class="bi bi-briefcase icon flex-shrink-0"></i>
-                            <div>
-                                <h4 class="title"><a href="#" class="stretched-link">Lorem Ipsum</a></h4>
-                                <p class="description">Voluptatum deleniti atque corrupti quos dolores et quas molestias
-                                    excepturi sint occaecati cupiditate non provident</p>
-                            </div>
-                        </div>
-                    </div><!-- End Service Item -->
+                    <div class="row">
+                        @if ($latestPosts)
+                            @foreach ($latestPosts as $rec)
+                                <!--== Single Blog Post start ==-->
+                                <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                                    <div class="service-item d-flex position-relative h-100">
+                                        <img src="{{ asset('storage/app/public/images/' . $rec->post_thumbnail) }}"
+                                            alt="{{ $rec->post_thumbnail }}" class="img-fluid" />
+                                        <div>
+                                            <h4 class="title"><a href="/b/{{ $rec->post_link }}"
+                                                    class="stretched-link">{{ $rec->post_title }}</a></h4>
+                                            <p class="description">{{ substr($rec->post_excerpt, 0, 255) }}...</p>
+                                            <a href="/b/{{ $rec->post_link }}" class="btn btn-info">Read More</a>
+                                        </div>
+                                    </div>
+                                </div>
 
-                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
-                        <div class="service-item d-flex position-relative h-100">
-                            <i class="bi bi-card-checklist icon flex-shrink-0"></i>
-                            <div>
-                                <h4 class="title"><a href="#" class="stretched-link">Dolor Sitema</a></h4>
-                                <p class="description">Minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-                                    aliquip ex ea commodo consequat tarad limino ata</p>
-                            </div>
-                        </div>
-                    </div><!-- End Service Item -->
+                                <!--== Single Blog Post End ==-->
+                            @endforeach
+                        @endif
 
-                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
-                        <div class="service-item d-flex position-relative h-100">
-                            <i class="bi bi-bar-chart icon flex-shrink-0"></i>
-                            <div>
-                                <h4 class="title"><a href="#" class="stretched-link">Sed ut perspiciatis</a></h4>
-                                <p class="description">Duis aute irure dolor in reprehenderit in voluptate velit esse
-                                    cillum dolore eu fugiat nulla pariatur</p>
-                            </div>
-                        </div>
-                    </div><!-- End Service Item -->
 
-                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
-                        <div class="service-item d-flex position-relative h-100">
-                            <i class="bi bi-binoculars icon flex-shrink-0"></i>
-                            <div>
-                                <h4 class="title"><a href="#" class="stretched-link">Magni Dolores</a></h4>
-                                <p class="description">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
-                                    officia deserunt mollit anim id est laborum</p>
-                            </div>
+                        <div class="col-md-12" data-aos="fade-up" data-aos-delay="600">
+                            <a href="{{ route('home.blog') }}" class="btn btn-info"><span>Visit Our Blog</span></a>
                         </div>
-                    </div><!-- End Service Item -->
 
-                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="500">
-                        <div class="service-item d-flex position-relative h-100">
-                            <i class="bi bi-brightness-high icon flex-shrink-0"></i>
-                            <div>
-                                <h4 class="title"><a href="#" class="stretched-link">Nemo Enim</a></h4>
-                                <p class="description">At vero eos et accusamus et iusto odio dignissimos ducimus qui
-                                    blanditiis praesentium voluptatum deleniti atque</p>
-                            </div>
-                        </div>
-                    </div><!-- End Service Item -->
-
-                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="600">
-                        <div class="service-item d-flex position-relative h-100">
-                            <i class="bi bi-calendar4-week icon flex-shrink-0"></i>
-                            <div>
-                                <h4 class="title"><a href="#" class="stretched-link">Eiusmod Tempor</a></h4>
-                                <p class="description">Et harum quidem rerum facilis est et expedita distinctio. Nam libero
-                                    tempore, cum soluta nobis est eligendi</p>
-                            </div>
-                        </div>
-                    </div><!-- End Service Item -->
-
-                    <div class="col-md-12" data-aos="fade-up" data-aos-delay="600">
-                        <a href="{{ route('home.blog') }}" class="btn btn-info"><span>Visit Our Blog</span></a>
                     </div>
 
                 </div>
-
-            </div>
 
         </section><!-- /Services Section -->
 
@@ -205,20 +161,21 @@
                 <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
 
                     <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
-
-                        <div class="col-lg-4 col-md-6 portfolio-item isotope-item">
-                            <img src="{{ asset('assets/img/masonry-portfolio/masonry-portfolio-1.jpg') }}"
-                                class="img-fluid" alt="">
-                            <div class="portfolio-info">
-                                <h4>App 1</h4>
-                                <p>Lorem ipsum, dolor sit</p>
-                                <a href="{{ asset('assets/img/masonry-portfolio/masonry-portfolio-1.jpg') }}"
-                                    title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i
-                                        class="bi bi-zoom-in"></i></a>
-                                <a href="portfolio-details.html" title="More Details" class="details-link"><i
-                                        class="bi bi-link-45deg"></i></a>
-                            </div>
-                        </div><!-- End Portfolio Item -->
+                        @if ($galleries)
+                            @foreach ($galleries as $gallery)
+                                <div class="col-lg-4 col-md-6 portfolio-item isotope-item">
+                                    <img src="{{ asset('storage/app/public/images/' . $gallery->image->link) }}"
+                                        class="img-fluid" alt="{{ $gallery->image->title }}">
+                                    <div class="portfolio-info">
+                                        <h4>{{ $gallery->image->title }}</h4>
+                                        <p>{{ $gallery->image->description }}</p>
+                                        <a href="{{ asset('storage/app/public/images/' . $gallery->image->link) }}"
+                                            title="App 1" data-gallery="portfolio-gallery-app"
+                                            class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                                    </div>
+                                </div><!-- End Portfolio Item -->
+                            @endforeach
+                        @endif
 
                     </div><!-- End Portfolio Container -->
 
