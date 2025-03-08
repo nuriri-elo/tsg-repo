@@ -28,9 +28,10 @@
 
 
                 <li><a href="individual.html">Individual Registration</a></li>
-                <li><a href="faq.html">Faq</a></li>
+                <li><a href="{{ route('faq') }}">Faq</a></li>
                 <li><a href="blog.html">Blog</a></li>
                 <li><a href="pbat.html">PBAT Archievements</a></li>
+                <li><a href="{{ route('fg-ministries') }}">FG Ministries</a></li>
             </ul>
             <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
         </nav>

@@ -82,4 +82,78 @@ Join us today and be part of the movement!
         </div>
     </div>
 </section>
+
+<div style="width: 100%; height: 3px; background-color: #000; margin: 40px 0;"></div>
+
+
+<section class="container py-5">
+<div class="row exco-heading">
+ <h3 class="exco-title">TSG EXCO</h3>
+</div>
+</section>
+
+<section class="exco-section py-5">
+    <div class="row">
+        <!-- Left Column: Image + Description -->
+        <div class="col-lg-6 col-md-12 mb-4">
+            <div class="text-center">
+                <img src="assets/img/exco/tsgdg.jpeg" class="img-fluid rounded" alt="Main Image">
+                <p class="mt-3 text-muted">
+                Dr Umar Tanko Yakasai <br>
+                Director General              
+               </p>
+              
+            </div>
+        </div>
+
+        <!-- Right Column: Grid of 2x2 -->
+        <div class="col-lg-6 col-md-12">
+            <div class="row">
+                <!-- Grid Item 1 -->
+                <div class="col-md-6 col-sm-6 mb-4">
+                    <div class="card border-0 shadow-sm text-center">
+                    <img src="assets/img/exco/atoyebi.png" class="card-img-top" alt="Grid Image 1" style="height: auto; object-fit: contain; padding: 10px;">
+                        <div class="card-body">
+                            <h5 class="card-title">Bamidele atoyebi</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Item 2 -->
+                <div class="col-md-6 col-sm-6 mb-4">
+                    <div class="card border-0 shadow-sm text-center">
+                    <img src="assets/img/exco/avater2.png" class="card-img-top" alt="Grid Image 2" style="height: auto; object-fit: contain; padding: 10px;">
+                        <div class="card-body">
+                            <h5 class="card-title">Title </h5>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Item 3 -->
+                <div class="col-md-6 col-sm-6 mb-4">
+                    <div class="card border-0 shadow-sm text-center">
+                    <img src="assets/img/exco/avater2.png" class="card-img-top" alt="Grid Image 3" style="height: auto; object-fit: contain; padding: 10px;">
+                        <div class="card-body">
+                            <h5 class="card-title">Title </h5>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Item 4 -->
+                <div class="col-md-6 col-sm-6 mb-4">
+                    <div class="card border-0 shadow-sm text-center">
+                    <img src="assets/img/exco/avater2.png" class="card-img-top" alt="Grid Image 4" style="height: auto; object-fit: contain; padding: 10px;">
+                        <div class="card-body">
+                            <h5 class="card-title">Title </h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
 @endsection
