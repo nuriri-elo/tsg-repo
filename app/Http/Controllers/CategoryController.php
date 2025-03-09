@@ -28,7 +28,6 @@ class CategoryController extends Controller
         $category = new Category();
         $category->title = $validatedData['title'];
         $category->link = $slug;
-        $category->type = $request->type;
         $category->description = $validatedData['description'];
 
         if ($category->save()) {
@@ -49,7 +48,6 @@ class CategoryController extends Controller
         $category = Category::find($id);
         $category->title = $title;
         $category->link = $slug;
-        $category->type = $request->type;
         $category->description = $description;
 
         if($category->save()){

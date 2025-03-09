@@ -244,7 +244,7 @@ class PostController extends Controller
             'nextPost' => $nextPost,
             'pages' => $pages,
             'details' => $details,
-            'postCategories' => $postCategories,
+            'categories' => $postCategories,
             'info' => $info
         ]);
     }

@@ -8,22 +8,22 @@
 
         <nav id="navmenu" class="navmenu">
             <ul>
-                <li><a href="{{ url('/') }}" class="active">Home</a></li>
-                <li><a href="{{ route('about') }}">About</a></li>
-                <li class="dropdown"><a href="registrations.html">Group Registration<i
-                            class="bi bi-chevron-down toggle-dropdown"></i></a>
+                <li><a href="{{ url('/') }}" class="{{ request()->is('/') ? 'active' : '' }}">Home</a></li>
+                <li><a href="{{ route('about') }}" class="{{ request()->is('about') ? 'active' : '' }}">About</a></li>
+                <li class="dropdown">
+                    <a href="#">Group Registration<i class="bi bi-chevron-down toggle-dropdown"></i></a>
                     <ul>
-                        <li><a href="nationals.html">National </a></li>
-                        <li><a href="sub-national.html">Sub-National</a></li>
-                        <li><a href="regions.html">Regions</a></li>
+                        <li><a href="{{ url('nationals') }}" class="{{ request()->is('nationals') ? 'active' : '' }}">National</a></li>
+                        <li><a href="{{ url('sub-national') }}" class="{{ request()->is('sub-national') ? 'active' : '' }}">Sub-National</a></li>
+                        <li><a href="{{ url('regions') }}" class="{{ request()->is('regions') ? 'active' : '' }}">Regions</a></li>
                     </ul>
                 </li>
 
-                <li><a href="individual.html">Individual Registration</a></li>
-                <li><a href="{{ route('faq') }}">Faq</a></li>
-                <li><a href="{{route('home.blog')}}">Blog</a></li>
-                <li><a href="pbat.html">PBAT Archievements</a></li>
-                <li><a href="{{ route('fg-ministries') }}">FG Ministries</a></li>
+                <li><a href="{{ url('individual.html') }}" class="{{ request()->is('individual.html') ? 'active' : '' }}">Individual Registration</a></li>
+                <li><a href="{{ route('faq') }}" class="{{ request()->is('faq') ? 'active' : '' }}">Faq</a></li>
+                <li><a href="{{ route('home.blog') }}" class="{{ request()->is('blog') ? 'active' : '' }}">Blog</a></li>
+                <li><a href="{{ url('pbat') }}" class="{{ request()->is('pbat') ? 'active' : '' }}">PBAT Achievements</a></li>
+                <li><a href="{{ route('fg-ministries') }}" class="{{ request()->is('fg-ministries') ? 'active' : '' }}">FG Ministries</a></li>
             </ul>
             <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
         </nav>
