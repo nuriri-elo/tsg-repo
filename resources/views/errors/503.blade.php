@@ -34,12 +34,4 @@
         <!-- /Starter Section Section -->
 
     </main>
-
-    <div class="container copyright text-center mt-4">
-        <p>&copy; <strong>HavenCrestHousing.co.uk</strong> | {{ date('Y') }} <span>All Rights Reserved</span></p>
-    </div>
-
-    </body>
-
-    </html>
 @endsection

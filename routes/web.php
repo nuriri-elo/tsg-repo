@@ -32,9 +32,7 @@ Route::post('/subscription', [SubscriptionController::class, 'store'])->name('su
 
 Route::controller(PostController::class)->group(function () {
     Route::get('/blog', 'blog')->name('home.blog');
-    Route::get('/properties', 'properties')->name('home.properties');
     Route::get('/b/{slug}', 'viewPost')->name('home.post');
-    Route::get('/property/{slug}', 'viewProperty')->name('home.property');
     Route::get('/category/{category_link}', 'viewCategory')->name('home.category');
 });
 

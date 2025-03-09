@@ -1,24 +1,22 @@
 @extends('layouts.landing')
-@section('title', 'Site under maintenance | ' . $_ENV['APP_NAME'])
+@section('title', '404 - Page not found | ' . $_ENV['APP_NAME'])
 @section('content')
     <main class="main">
 
         <!-- Page Title -->
-        <div class="page-title">
-            <div class="heading">
-                <div class="container">
-                    <div class="row d-flex justify-content-center text-center">
-                        <div class="col-lg-8">
-                            <h1>Page not found</h1>
-                        </div>
-                    </div>
-                </div>
+        <div class="page-title light-background">
+            <div class="container d-lg-flex justify-content-between align-items-center">
+                <h1 class="mb-2 mb-lg-0">Page Not Found</h1>
+                <nav class="breadcrumbs">
+                    <ol>
+                        <li><a href="{{ route('home.index') }}">Home</a></li>
+                        <li class="current">404</li>
+                    </ol>
+                </nav>
             </div>
-        </div>
-        <!-- End Page Title -->
+        </div><!-- End Page Title -->
 
-        <!-- Starter Section Section -->
-        <section id="starter-section" class="starter-section section">
+        <section class="container py-5">
 
             <!-- Section Title -->
             <div class="container section-title">
@@ -34,12 +32,4 @@
         <!-- /Starter Section Section -->
 
     </main>
-
-    <div class="container copyright text-center mt-4">
-        <p>&copy; <strong>HavenCrestHousing.co.uk</strong> | {{ date('Y') }} <span>All Rights Reserved</span></p>
-    </div>
-
-    </body>
-
-    </html>
 @endsection

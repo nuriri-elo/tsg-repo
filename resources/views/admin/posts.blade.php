@@ -137,7 +137,7 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-md-8">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Thumbnail</label>
                                         <select name="thumbnail" placeholder="thumbnail image name" class="form-control">
@@ -150,52 +150,8 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label>Type</label>
-                                        <select name="type" required="required" class="form-control">
-                                            <option>- select -</option>
-                                            <option value="blog">Blog</option>
-                                            <option value="property">Property</option>
-                                            <option value="service">Service</option>
-                                        </select>
-                                    </div>
-                                </div>
 
                             </div>
-
-                            {{-- <div class="w-100" style="display: none">
-                                <div class="row">
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label>Starting From</label>
-                                            <input type="number" name="from" placeholder="2500000..." id="form-input-post-title" class="form-control">
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label>Square Meters</label>
-                                            <input type="number" name="ft" placeholder="250sqm..." id="form-input-post-title" class="form-control">
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label>Baths</label>
-                                            <input type="number" name="baths" placeholder="2 Bathrooms..." id="form-input-post-title" class="form-control">
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label>Bedrooms</label>
-                                            <input type="number" name="bedrooms" placeholder="2 Bedrooms..." id="form-input-post-title" class="form-control">
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div> --}}
 
                             <input type="hidden" name="author" value="{{auth()->user()->id}}">
 

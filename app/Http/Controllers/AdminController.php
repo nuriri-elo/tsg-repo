@@ -60,7 +60,7 @@ class AdminController extends Controller
 
         $message = '<p>Hello! We are pleased to inform you that your profile has been verified. You will now be able to access the members dashboard on your next login.<br>
         <br>
-        <p><b>Click here to login:</b> <a href="https://havencresthousing.co.uk/login">Login</a></p>';
+        <p><b>Click here to login:</b> <a href="'.$_ENV['APP_URL'].'/login">Login</a></p>';
 
         try{
             Mail::to($user->email)->send(new Notification($user, $message));
@@ -149,7 +149,7 @@ class AdminController extends Controller
 
         $message = '<p>Hello! We are pleased to inform you that you have been made a Super Admin on our platform. You will now be able to access the Super Admin dashboard on your next login.<br>
         <br>
-        <p><b>Click here to login:</b> <a href="https://havencresthousing.co.uk/login">Login</a></p>';
+        <p><b>Click here to login:</b> <a href="'.$_ENV['APP_URL'].'/login">Login</a></p>';
 
         try{
             Mail::to($user->email)->send(new Notification($user, $message));
