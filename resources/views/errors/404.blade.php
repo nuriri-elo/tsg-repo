@@ -9,7 +9,7 @@
                 <div class="container">
                     <div class="row d-flex justify-content-center text-center">
                         <div class="col-lg-8">
-                            <h1>Page not found</h1>
+                            <!-- <h1>Page not found</h1> -->
                         </div>
                     </div>
                 </div>
@@ -23,7 +23,7 @@
             <!-- Section Title -->
             <div class="container section-title">
                 <h2>404</h2>
-                <p>The page you are looking for does not exist or it has been moved or renamed.</p>
+                <p>The Page is undergoing development. Please check back soon</p>
             </div>
             <!-- End Section Title -->
             <div class="container text-center">
@@ -36,7 +36,7 @@
     </main>
 
     <div class="container copyright text-center mt-4">
-        <p>&copy; <strong>HavenCrestHousing.co.uk</strong> | {{ date('Y') }} <span>All Rights Reserved</span></p>
+        <p>&copy; <strong>JTech</strong> | {{ date('Y') }} <span>All Rights Reserved</span></p>
     </div>
 
     </body>

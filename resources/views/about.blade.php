@@ -41,7 +41,7 @@
 
                 <!-- Image Column -->
                 <div class="col-lg-6 col-md-6 col-12 text-center mt-4 mt-md-0">
-                    <img src="assets/img/tinubu1.png" alt="Support Group" class="img-fluid rounded">
+                    <img src="assets/img/tinubu2.jpg" alt="Support Group" class="img-fluid rounded">
                 </div>
             </div>
         </section>
@@ -136,8 +136,7 @@
         <section class="about section">
              <!-- Section Title -->
             <div class="container section-title" data-aos="fade-up">
-                <h2>TSG Team</h2>
-                <p>TSG Exco<br></p>
+                <h2>TSG Exco</h2>
             </div><!-- End Section Title -->
             <div class="container">
             <div class="row bg-info gy-5">
