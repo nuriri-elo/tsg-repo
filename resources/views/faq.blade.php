@@ -21,7 +21,7 @@
 
         <section class="py-5">
             <div class="container">
-                <h2 class="text-center mb-4">Frequently Asked Questions</h2>
+
                 <div class="accordion" id="faqAccordion">
                     <!-- FAQ Item 1 -->
                     <div class="accordion-item">

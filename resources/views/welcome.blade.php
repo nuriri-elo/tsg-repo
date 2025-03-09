@@ -13,33 +13,29 @@
                 <div class="carousel-item active">
                     <img src="{{ asset('assets/img/hero-carousel/tsg2.png') }}" alt="">
                     <div class="carousel-container">
-                        <h2>Welcome to Sailor<br></h2>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                            labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
-                            laboris nisi ut aliquip ex ea commodo consequat.</p>
-                        <a href="#featured-services" class="btn-get-started">Get Started</a>
+                        <h2>Join the Movement<br></h2>
+                        <p>Become a member of the Tinubu Support Group and contribute to building a better Nigeria.</p>
+                        <!-- <a href="#featured-services" class="btn-get-started">Get Started</a> -->
                     </div>
                 </div><!-- End Carousel Item -->
 
                 <div class="carousel-item">
                     <img src="{{ asset('assets/img/hero-carousel/tinubu1.png') }}" alt="">
                     <div class="carousel-container">
-                        <h2>At vero eos et accusamus</h2>
-                        <p>Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod
-                            maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus.
-                            Temporibus autem quibusdam et aut officiis debitis aut.</p>
-                        <a href="#featured-services" class="btn-get-started">Get Started</a>
+                        <h2>Empowering a Better Future Together</h2>
+                        <p>Join hands in building a stronger and more prosperous nation. Together, we can drive progress,
+                            create opportunities, and shape a future filled with hope and development.</p>
+                        <!-- <a href="#featured-services" class="btn-get-started">Get Started</a> -->
                     </div>
                 </div><!-- End Carousel Item -->
 
                 <div class="carousel-item">
                     <img src="{{ asset('assets/img/hero-carousel/tsg3.png') }}" alt="">
                     <div class="carousel-container">
-                        <h2>Temporibus autem quibusdam</h2>
-                        <p>Beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut
-                            odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt
-                            omnis iste natus error sit voluptatem accusantium.</p>
-                        <a href="#featured-services" class="btn-get-started">Get Started</a>
+                        <h2>Leadership That Inspires Change</h2>
+                        <p>Dedicated to good governance, innovation, and national growth. With visionary leadership and collective effort,
+                             we can transform lives and communities for the better.</p>
+                        <!-- <a href="#featured-services" class="btn-get-started">Get Started</a> -->
                     </div>
                 </div><!-- End Carousel Item -->
 
@@ -63,7 +59,6 @@
             <!-- Section Title -->
             <div class="container section-title" data-aos="fade-up">
                 <h2>About</h2>
-                <p>About Us<br></p>
             </div><!-- End Section Title -->
 
             <div class="container">
@@ -71,9 +66,9 @@
                 <div class="row gy-4">
 
                     <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="100">
-                        <img src="assets/img/tinubu1.png" alt="Support Group" class="img-fluid rounded">
+                        <img src="assets/img/tinubu2.jpg" alt="Support Group" class="img-fluid rounded">
                         <h4 class="p-3 text-center">
-                            President Bola Ahmed Adekunle Tinubu
+                            President Bola Ahmed Tinubu
                         </h4>
                     </div>
 
@@ -108,7 +103,6 @@
             <!-- Section Title -->
             <div class="container section-title" data-aos="fade-up">
                 <h2>Press Release</h2>
-                <p>News</p>
             </div><!-- End Section Title -->
 
             <div class="container">

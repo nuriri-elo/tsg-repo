@@ -21,7 +21,7 @@
             <!-- Section Title -->
             <div class="container section-title">
                 <h2>404</h2>
-                <p>The page you are looking for does not exist or it has been moved or renamed.</p>
+                <p>The Page is undergoing development. Please check back soon</p>
             </div>
             <!-- End Section Title -->
             <div class="container text-center">
