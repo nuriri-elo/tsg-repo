@@ -100,7 +100,7 @@
                                 </div>
 
                                 <div class="row">
-                                    <div class="col-md-8">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label>Thumbnail</label>
                                             <select name="thumbnail" placeholder="thumbnail image name" class="form-control">
@@ -110,24 +110,6 @@
                                                         <option value="{{$rec->link}}">{{$rec->title}}</option>
                                                     @endforeach
                                                 @endif
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Type</label>
-                                            <select name="type" onchange="toggleType(this.value)" required="required" class="form-control">
-                                                <option>- select -</option>
-                                                @php
-                                                $bselected = $pselected = "";
-                                                if($type == "blog"){
-                                                    $bselected = "selected";
-                                                }else{
-                                                    $pselected = "selected";
-                                                }
-                                                @endphp
-                                                <option value="blog" {{$bselected}}>Blog</option>
-                                                <option value="property" {{$pselected}}>Property</option>
                                             </select>
                                         </div>
                                     </div>

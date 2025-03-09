@@ -115,13 +115,13 @@
                                 <!--== Single Blog Post start ==-->
                                 <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
                                     <div class="service-item d-flex position-relative h-100">
-                                        <img src="{{ asset('storage/app/public/images/' . $rec->post_thumbnail) }}"
-                                            alt="{{ $rec->post_thumbnail }}" class="img-fluid" />
+                                        <img src="{{ asset('storage/app/public/images/' . $rec->thumbnail) }}"
+                                            alt="{{ $rec->thumbnail }}" class="img-fluid" />
                                         <div>
-                                            <h4 class="title"><a href="/b/{{ $rec->post_link }}"
-                                                    class="stretched-link">{{ $rec->post_title }}</a></h4>
-                                            <p class="description">{{ substr($rec->post_excerpt, 0, 255) }}...</p>
-                                            <a href="/b/{{ $rec->post_link }}" class="btn btn-info">Read More</a>
+                                            <h4 class="title"><a href="/b/{{ $rec->link }}"
+                                                    class="stretched-link">{{ $rec->title }}</a></h4>
+                                            <p class="description">{{ substr($rec->excerpt, 0, 255) }}...</p>
+                                            <a href="/b/{{ $rec->link }}" class="btn btn-info">Read More</a>
                                         </div>
                                     </div>
                                 </div>
@@ -131,7 +131,7 @@
                         @endif
 
 
-                        <div class="col-md-12" data-aos="fade-up" data-aos-delay="600">
+                        <div class="col-md-12 mt-4" data-aos="fade-up" data-aos-delay="600">
                             <a href="{{ route('home.blog') }}" class="btn btn-info"><span>Visit Our Blog</span></a>
                         </div>
 
