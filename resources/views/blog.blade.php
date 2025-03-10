@@ -35,20 +35,19 @@
                                     <article>
 
                                         <div class="post-img">
-                                            <img src="assets/img/blog/blog-1.jpg" alt="" class="img-fluid">
+                                            <img src="assets/img/blog/presidentbola.jpg" alt="" class="img-fluid">
                                         </div>
 
                                         <h2 class="title">
-                                            <a href="blog-details.html">Dolorum optio tempore voluptas dignissimos cumque
-                                                fuga qui quibusdam quia</a>
+                                            <a href="blog-details.html">Tinubu Appoints Five New Chief Medical Directors for Federal Hospitals</a>
                                         </h2>
 
                                         <div class="meta-top">
                                             <ul>
                                                 <li class="d-flex align-items-center"><i class="bi bi-person"></i> <a
-                                                        href="blog-details.html">John Doe</a></li>
+                                                        href="blog-details.html">Admin</a></li>
                                                 <li class="d-flex align-items-center"><i class="bi bi-clock"></i> <a
-                                                        href="blog-details.html"><time datetime="2022-01-01">Jan 1,
+                                                        href="blog-details.html"><time datetime="2022-01-01">march ,
                                                             2022</time></a></li>
                                                 <li class="d-flex align-items-center"><i class="bi bi-chat-dots"></i> <a
                                                         href="blog-details.html">12 Comments</a></li>
@@ -57,16 +56,28 @@
 
                                         <div class="content">
                                             <p>
-                                                Similique neque nam consequuntur ad non maxime aliquam quas. Quibusdam animi
-                                                praesentium. Aliquam et laboriosam eius aut nostrum quidem aliquid dicta.
-                                                Et eveniet enim. Qui velit est ea dolorem doloremque deleniti aperiam unde
-                                                soluta. Est cum et quod quos aut ut et sit sunt. Voluptate porro consequatur
-                                                assumenda perferendis dolore.
+                                            President Bola Tinubu has appointed five new Chief Medical Directors (CMDs) for federal government-owned
+                                             hospitals in Akure, Azare, Lafiya, Maiduguri, and Kafanchan.
                                             </p>
 
-                                            <div class="read-more">
+                                            <p>
+                                            He also reappointed the CMD of Federal Teaching Hospital,
+                                              Gombe for a final four-year tenure .Presidential spokesperson, Bayo Onanuga, in a statement issued yesterday listed 
+                                              the new and reappointed Chief Medical Directors to include: Prof. Olusegun Sylvester Ojo is the new Chief Medical 
+                                              Director of the Federal Teaching Hospital, Akure, Ondo State. A seasoned medical professional, Prof. Ojo previously 
+                                             served as the pioneer Chief Medical Director of the Ondo State Specialist Hospital.
+                                            </p>
+
+                                            <p>
+                                           Prof. Yusuf Mohammed Abdullahi has 
+                                             been reappointed as the Chief Medical Director of the Federal Teaching Hospital, Gombe, following an outstanding performance 
+                                             during his first term. His reappointment underscores his exceptional leadership and contributions to the hospital’s growth. 
+                                             His second and final term as CMD commenced on September 5, 2024.
+                                            </p>
+
+                                            <!-- <div class="read-more">
                                                 <a href="blog-details.html">Read More</a>
-                                            </div>
+                                            </div> -->
                                         </div>
 
                                     </article>

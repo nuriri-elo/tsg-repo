@@ -21,7 +21,7 @@
 
         <section class="py-5">
             <div class="container">
-                <h2 class="text-center mb-4">Federal Government Ministries in Nigeria</h2>
+        
                 <div class="row">
                     <!-- Ministry Item 1 -->
                     <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
