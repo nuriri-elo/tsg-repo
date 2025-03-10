@@ -113,7 +113,7 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         $user = User::find(Auth::user()->id);
-        $user->last_login = date('Y-m-d H:i:s');
+        // $user->last_login = date('Y-m-d H:i:s');
         $user->save();
 
         Auth::logout();

@@ -57,10 +57,10 @@
 
 
     <main class="container-fluid m-auto">
-        <div class="col-md-6 m-auto">
+        <div class="col-md-6 m-auto mt-5">
             <div class="row text-center">
                 <a href="/" class="logo d-flex align-items-center">
-                    <img src="{{asset('assets/img/logo.png')}}" class="img-fluid m-auto" alt="havencrest logo">
+                    <img src="{{asset('assets/img/tsg-logo.png')}}" class="img-fluid m-auto" style="height: 70px" alt="logo">
                 </a>
             </div>
             @if(Session::has('success'))
@@ -71,9 +71,6 @@
             @endif
             <form method="post" action="" class="mt-3">
                 @csrf
-                <div class="form-group text-center mt-4">
-                    <a href="{{route('home.index')}}"><img src="{{asset('storage/images/'.($info ? $info->logo : null))}}" style="height: 70px" alt=""></a>
-                </div>
                 <h2 class="h3 mb-3 fw-normal text-center">Please sign in</h2>
 
                 <div class="form-floating mb-3">
@@ -91,7 +88,7 @@
                     Remember me
                     </label>
                 </div>
-                <button class="btn py-2 text-white" style="background: #b17211" type="submit">Sign in</button>
+                <button class="btn btn-info py-2 text-white" type="submit">Sign in</button>
             </form>
             @if(Session::has('error'))
                 <div class="alert alert-danger m-2 alert-dismissible fade show" role="alert">
