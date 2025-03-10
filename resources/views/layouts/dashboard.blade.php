@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
     <title>@yield('title')</title>
     <!-- Fevicon -->
-    <link rel="shortcut icon" href="{{asset('assets/img/logo.png')}}">
+    <link rel="shortcut icon" href="{{asset('assets/img/tsg-logo.png')}}">
     <!-- Start css -->
     <!-- Switchery css -->
     <link href="{{ asset('main/plugins/switchery/switchery.min.css') }}" rel="stylesheet">
