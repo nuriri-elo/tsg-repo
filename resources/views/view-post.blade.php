@@ -31,7 +31,7 @@
               <article class="article">
 
                 <div class="post-img">
-                  <img src="assets/img/blog/blog-1.jpg" alt="" class="img-fluid">
+                  <img src="{{asset('storage/images/'.$post->thumbnail)}}" alt="" class="img-fluid">
                 </div>
 
                 <h2 class="title">{{$post->title}}</h2>

@@ -115,13 +115,16 @@
                                 <!--== Single Blog Post start ==-->
                                 <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
                                     <div class="service-item d-flex position-relative h-100">
-                                        <img src="{{ asset('storage/app/public/images/' . $rec->thumbnail) }}"
-                                            alt="{{ $rec->thumbnail }}" class="img-fluid" />
-                                        <div>
-                                            <h4 class="title"><a href="/b/{{ $rec->link }}"
-                                                    class="stretched-link">{{ $rec->title }}</a></h4>
-                                            <p class="description">{{ substr($rec->excerpt, 0, 255) }}...</p>
-                                            <a href="/b/{{ $rec->link }}" class="btn btn-info">Read More</a>
+                                        <div class="row">
+                                            <div class="col-md-2">
+                                                <img src="{{asset('storage/images/'.$rec->thumbnail)}}" alt="{{ $rec->thumbnail }}" class="img-fluid" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <h4 class="title"><a href="/b/{{ $rec->link }}"
+                                                        class="stretched-link">{{ $rec->title }}</a></h4>
+                                                <p class="description">{{ substr($rec->excerpt, 0, 255) }}...</p>
+                                                <a href="/b/{{ $rec->link }}" class="btn btn-info">Read More</a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -158,12 +161,12 @@
                         @if ($galleries)
                             @foreach ($galleries as $gallery)
                                 <div class="col-lg-4 col-md-6 portfolio-item isotope-item">
-                                    <img src="{{ asset('storage/app/public/images/' . $gallery->image->link) }}"
+                                    <img src="{{ asset('storage/images/' . $gallery->image->link) }}"
                                         class="img-fluid" alt="{{ $gallery->image->title }}">
                                     <div class="portfolio-info">
                                         <h4>{{ $gallery->image->title }}</h4>
                                         <p>{{ $gallery->image->description }}</p>
-                                        <a href="{{ asset('storage/app/public/images/' . $gallery->image->link) }}"
+                                        <a href="{{ asset('storage/images/' . $gallery->image->link) }}"
                                             title="App 1" data-gallery="portfolio-gallery-app"
                                             class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
                                     </div>
