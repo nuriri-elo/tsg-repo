@@ -18,6 +18,7 @@ use App\Http\Controllers\HousingOptionController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TestimonialController;
 
+
 Route::controller(HomeController::class)->group(function () {
     Route::get('/', 'index')->name('home.index');
     Route::get('/p/{slug}', 'page')->name('home.page');
@@ -122,6 +123,7 @@ Route::group(['middleware' => 'auth'], function () {
     });
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
 });
 
 Route::get('/about', function () {
@@ -135,3 +137,11 @@ Route::get('/fg-ministries', function () {
 Route::get('/faq', function () {
     return view('faq');
 })->name('faq');
+
+Route::get('/nationals', function () {
+    return view('nationals');
+})->name('nationals');
+
+Route::get('/group-reg', function () {
+    return view('group-reg');
+})->name('group-reg');
