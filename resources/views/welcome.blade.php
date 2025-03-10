@@ -73,7 +73,7 @@
                     </div>
 
                     <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-                        <p>A dedicated movement of individuals and groups who believe in the vision and leadership of
+                        <p>TSG is a dedicated movement of individuals and groups who believe in the vision and leadership of
                             President
                             Bola Ahmed Tinubu. Our mission is to support policies, initiatives, and developmental programs
                             that
@@ -178,6 +178,58 @@
             </div>
 
         </section><!-- /Portfolio Section -->
+
+        <section class="renewed-hope-section text-white text-center py-5" 
+    style="background: url('assets/img/renewed.png') no-repeat center center/cover; position: relative;">
+    
+    <!-- Dark Overlay -->
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6);"></div>
+
+    <div class="container position-relative" style="z-index: 1;">
+        <p style="font-size: 35px; font-weight: 500; color: white;">Renewed Hope</p>
+        <div class="row">
+            <!-- Column 1 -->
+            <div class="col-md-4">
+                <div class="card bg-transparent border-0">
+                    <div class="card-body">
+                    <h4><p style="font-size: 25px; font-weight: 500; color: white;">Empowering the Youth</p></h4>
+                    <p style="font-size: 18px; font-weight: 500; color: white;">Creating opportunities for young people through education, 
+                    skills development, and employment programs to secure a brighter future.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Column 2 -->
+            <div class="col-md-4">
+                <div class="card bg-transparent border-0">
+                    <div class="card-body">
+                        <h4><p style="font-size: 25px; font-weight: 500; color: white;">Economic Growth</p></h4>
+                        <p style="font-size: 18px; font-weight: 500; color: white;">Strengthening our economy with sustainable policies that support businesses, entrepreneurship,
+                             and infrastructural development.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Column 3 -->
+            <div class="col-md-4">
+                <div class="card bg-transparent border-0">
+                    <div class="card-body">
+                        <h4><p style="font-size: 25px; font-weight: 500; color: white;">Inclusive Governance</p></h4>
+                        <p style="font-size: 18px; font-weight: 500; color: white;">
+                        Fostering transparency, accountability, and citizen participation to build a government 
+                            that truly serves the people.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+    <div class="text-center mt-4">
+    <a href="path-to-your-pdf/renewed-hope.pdf" download class="btn btn-primary">
+        <i class="fas fa-file-pdf"></i> Download / View Renewed Hope Pdf
+    </a>
+</div>
+
+</section>
+
 
     </main>
 @endsection
