@@ -37,6 +37,7 @@ Route::controller(PostController::class)->group(function () {
     Route::get('/blog', 'blog')->name('home.blog');
     Route::get('/b/{slug}', 'viewPost')->name('home.post');
     Route::get('/category/{category_link}', 'viewCategory')->name('home.category');
+    Route::get('/pbat', 'pbat')->name('home.pbat');
 });
 
 Route::group(['middleware' => 'guest'], function () {
