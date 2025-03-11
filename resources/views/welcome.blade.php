@@ -225,11 +225,16 @@
         </div>
     </div> 
 
-    <div class="text-center mt-4">
-    <a href="path-to-your-pdf/renewed-hope.pdf" download class="btn btn-primary">
-        <i class="fas fa-file-pdf"></i> Download / View Renewed Hope Pdf
-    </a>
-</div>
+           
+                <div class="card bg-transparent border-0 mt-5">
+                    <div class="card-body">
+                    <a href="https://www.tinubusupportgroup.com/uploads/apc_renewed_hope.pdf">
+                        <h4><p style="font-size: 20px; font-weight: 500; color: yellow;">Download / View Renewed Hope PDF</p></h4></a>
+                
+                    </div>
+                </div>
+     
+
 
 </section>
 

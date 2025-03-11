@@ -17,6 +17,8 @@ use App\Http\Controllers\FaqController;
 use App\Http\Controllers\HousingOptionController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TestimonialController;
+use App\Http\Controllers\StateController;
+
 
 
 Route::controller(HomeController::class)->group(function () {
@@ -126,6 +128,12 @@ Route::group(['middleware' => 'auth'], function () {
 
 });
 
+Route::get('/nationals', [StateController::class, 'index'])->name('nationals');
+
+Route::get('/sub-nationals', [StateController::class, 'showSubNational'])->name('sub-nationals');
+
+Route::get('/state-register/{state}', [StateController::class, 'showRegistrationForm'])->name('state.register');
+
 Route::get('/about', function () {
     return view('about');
 })->name('about');
@@ -138,9 +146,9 @@ Route::get('/faq', function () {
     return view('faq');
 })->name('faq');
 
-Route::get('/nationals', function () {
-    return view('nationals');
-})->name('nationals');
+// Route::get('/nationals', function () {
+//     return view('nationals');
+// })->name('nationals');
 
 Route::get('/group-reg', function () {
     return view('group-reg');

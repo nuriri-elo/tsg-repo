@@ -14,7 +14,7 @@
                     <a href="{{ url('group-reg') }}" class="{{ request()->is('group-reg') ? 'active' : '' }}">Group Registration<i class="bi bi-chevron-down toggle-dropdown"></i></a>
                     <ul>
                         <li><a href="{{ url('nationals') }}" class="{{ request()->is('nationals') ? 'active' : '' }}">National</a></li>
-                        <li><a href="{{ url('sub-national') }}" class="{{ request()->is('sub-national') ? 'active' : '' }}">Sub-National</a></li>
+                        <li><a href="{{ url('sub-nationals') }}" class="{{ request()->is('sub-nationals') ? 'active' : '' }}">Sub-National</a></li>
                         <li><a href="{{ url('regions') }}" class="{{ request()->is('regions') ? 'active' : '' }}">Regions</a></li>
                     </ul>
                 </li>
