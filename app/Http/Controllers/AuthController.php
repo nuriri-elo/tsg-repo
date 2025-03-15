@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Profile;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Setting;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class AuthController extends Controller
 {
@@ -17,38 +19,46 @@ class AuthController extends Controller
 
     public function handleRegistration(Request $request)
     {
-
-        if(User::where('email', $request->email)->first()){
-            return back()->with('error', 'Account already exists!');
-        }
         // Validate the incoming request data
         $validatedData = $request->validate([
             'email' => 'required|email|unique:users,email',
-            'phone' => 'required|email|unique:users,phone',
-            'password' => 'required|min:8',
+            'tel' => 'required|string|unique:users,phone',
+            'password' => 'required|min:8|confirmed',
             'name' => 'required|min:3|max:50',
-            'role' => 'required|min:3|max:25'
+            'voter_card' => 'required|image|max:2048',
         ]);
 
-        if($request->password != $request->confirmPassword){
-            return back()->with('error', 'The password you provided does not match!');
-        }
-
         $user = new User();
-
         $user->email = $validatedData['email'];
-        $user->phone = $validatedData['phone'];
+        $user->phone = $validatedData['tel'];
         $user->password = Hash::make($validatedData['password']);
         $user->name = $validatedData['name'];
+        $user->role = 'member';
 
-        $account_type = $request->account_type;
-        $user->role = $account_type;
+        // Upload voter's card
+        $image = $request->file('voter_card');
+        $imageName = uniqid() . '.' . $image->extension();
 
-        if ($user->save()) {
-            return back()->with('success', 'Registration successful!');
-        } else {
+        // Store the image in public storage
+        if (!$image->storeAs('members_ids', $imageName, 'public')) {
+            return back()->with('error', 'Image upload failed. Please try again.');
+        }
+
+        if (!$user->save()) {
             return back()->with('error', 'Registration failed. Please try again.');
         }
+
+        // Create profile after user is saved
+        $profile = new Profile();
+        $profile->user_id = $user->id;
+        $profile->state = $request->state;
+        $profile->lga = $request->lga;
+        $profile->ward = $request->ward;
+        $profile->vid = $imageName;
+
+        $profile->save();
+
+        return back()->with('success', 'Registration successful!');
     }
 
     public function login(){
@@ -70,14 +80,6 @@ class AuthController extends Controller
         if(!$request->password){
             return back()->with('error', 'You must provide your password to continue...');
         }
-
-        // $validator = Validator::make($request->all(), [
-        //     'g-recaptcha-response' => 'required|captcha',
-        // ]);
-
-        // if ($validator->fails()) {
-        //     return back()->with('error', 'You need to prove that you are a human!');
-        // }
 
         $user = User::where('email', $credentials['email'])->first();
 

@@ -20,7 +20,8 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@tsgweb.com',
             'phone' => '08055555555',
-            'password' => Hash::make('password123')
+            'password' => Hash::make('password123'),
+            'role' => 'super admin'
         ]);
     }
 }

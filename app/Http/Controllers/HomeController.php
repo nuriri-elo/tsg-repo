@@ -147,7 +147,7 @@ class HomeController extends Controller
 
         // Send email
         try{
-            Mail::to('info@havencresthousing.co.uk')->send(new Notification($validated));
+            Mail::to('info@tsgweb.com')->send(new Notification($validated));
         }catch(\Exception $e){
             return back()->with('error', $e->getMessage());
         }

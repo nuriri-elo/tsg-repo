@@ -26,7 +26,7 @@ class CategoryController extends Controller
         $slug = Str::slug($request->title);
 
         $category = new Category();
-        $category->title = $validatedData['title'];
+        $category->title = ucfirst($validatedData['title']);
         $category->link = $slug;
         $category->description = $validatedData['description'];
 

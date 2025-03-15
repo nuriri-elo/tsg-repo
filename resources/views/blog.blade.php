@@ -55,7 +55,7 @@
                                             </div>
 
                                             <div class="content">
-                                                {!! $post->content !!}
+                                                {{ substr($post->excerpt, 0, 255) }}...
                                                 <div class="read-more">
                                                     <a href="/b/{{ $post->link }}">Read More</a>
                                                 </div>
