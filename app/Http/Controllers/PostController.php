@@ -288,4 +288,21 @@ class PostController extends Controller
 
         return view('blog', compact('posts', 'categories', 'latest', 'popular', 'pages', 'info'));
     }
+
+    public function pbat(Request $request)
+    {
+        $categories = Category::where('title', '!=', 'News')->get();
+        // Fetch latest posts
+        $latest = Post::orderBy('id', 'desc')->limit(12)->get();
+
+        $popular = Post::orderBy('views', 'desc')->limit(12)->get();
+
+        $posts = Post::latest()->paginate(30);
+
+        $pages = $this->pages();
+
+        $info = Setting::first();
+
+        return view('pbat', compact('posts', 'categories', 'latest', 'popular', 'pages', 'info'));
+    }
 }
