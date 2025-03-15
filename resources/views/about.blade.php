@@ -143,12 +143,23 @@
                 <!-- Left Column: Image + Description -->
                 <div class="col-lg-6 col-md-12 mb-4">
                     <div class="w-full text-center">
+                        <img src="assets/img/exco/convener.jpeg" class="img-fluid rounded" alt="Main Image">
+                        <p class="mt-3 text-muted">
+                        Hon James Abiodun Faleke <br>
+                            Convener
+                        </p>
+
+
+                        <div class="col-lg-12 col-md-12 mb-4">
+                    <div class="w-full text-center">
                         <img src="assets/img/exco/tsgdg.jpeg" class="img-fluid rounded" alt="Main Image">
                         <p class="mt-3 text-muted">
                             Dr Umar Tanko Yakasai <br>
                             Director General
                         </p>
 
+                    </div>
+                </div>
                     </div>
                 </div>
 
@@ -166,30 +177,9 @@
                             </div>
                         </div>
 
-                        <!-- Grid Item 2 -->
-                        <div class="col-md-6 col-sm-12 mb-4">
-                            <div class="card border-0 shadow-sm text-center">
-                                <img src="assets/img/exco/avater2.png" class="card-img-top" alt="Grid Image 2"
-                                    style="height: auto; object-fit: contain; padding: 10px;">
-                                <div class="card-body">
-                                    <h5 class="card-title">Title </h5>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Grid Item 3 -->
-                        <div class="col-md-6 col-sm-12 mb-4">
-                            <div class="card border-0 shadow-sm text-center">
-                                <img src="assets/img/exco/avater2.png" class="card-img-top" alt="Grid Image 3"
-                                    style="height: auto; object-fit: contain; padding: 10px;">
-                                <div class="card-body">
-                                    <h5 class="card-title">Title </h5>
-                                </div>
-                            </div>
-                        </div>
 
                         <!-- Grid Item 4 -->
-                        <div class="col-md-6 col-sm-12 mb-4">
+                        <!-- <div class="col-md-6 col-sm-12 mb-4">
                             <div class="card border-0 shadow-sm text-center">
                                 <img src="assets/img/exco/avater2.png" class="card-img-top" alt="Grid Image 4"
                                     style="height: auto; object-fit: contain; padding: 10px;">
@@ -197,7 +187,7 @@
                                     <h5 class="card-title">Title </h5>
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
             </div>
