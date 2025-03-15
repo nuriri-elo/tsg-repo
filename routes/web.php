@@ -15,6 +15,7 @@ use App\Http\Controllers\SliderController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\HousingOptionController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\StateController;
@@ -46,7 +47,7 @@ Route::group(['middleware' => 'guest'], function () {
         // Route::get('/register', 'register')->name('register');
         Route::get('/forgot-password', 'forgotPassword')->name('forgotPassword');
         Route::get('/verify-account/{email}/{password}', 'verifyAccount');
-        Route::post('/register', 'handleRegistration');
+        Route::post('/register', 'handleRegistration')->name('handleRegistration');
         Route::post('/login', 'handleLogin');
         Route::post('/forgot-password', 'forgotPassword');
         Route::post('/secure-otp', 'validateOtp');
@@ -112,8 +113,8 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('/dashboard/delete-slider/{id}', 'destroy')->name('admin.deleteSlider');
     });
 
-    Route::controller(UserController::class)->group(function () {
-        Route::get('/dashboard/my-profile', 'profile')->name('admin.profile');
+    Route::controller(ProfileController::class)->group(function () {
+        Route::get('/dashboard/my-profile', 'index')->name('admin.profile');
         Route::post('/dashboard/update-profile', 'update')->name('admin.updateProfile');
     });
 

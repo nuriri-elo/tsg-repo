@@ -94,18 +94,22 @@
                             </a>
                         </li>
 
+                        @if(auth()->user()->role != 'member')
                         <li>
                             <a href="{{route('admin.users')}}">
                                 <i class="ri-user-6-fill"></i><span>Admins</span>
                             </a>
                         </li>
+                        @endif
 
+                        @if(auth()->user()->role != 'member')
                         <li>
                             <a href="{{route('admin.teams')}}">
                                 <i class="ri-team-fill"></i>
                                 <span>Team</span>
                             </a>
                         </li>
+                        @endif
 
                         <li>
                             <a href="{{route('admin.images')}}">
@@ -120,11 +124,16 @@
                             <i class="ri-arrow-right-s-line"></i>
                             </a>
                             <ul class="vertical-submenu">
-                                <li><a href="{{route('admin.categories')}}">Categories</a></li>
+                                @if(auth()->user()->role != 'member')
+                                <li>
+                                    <a href="{{route('admin.categories')}}">Categories</a>
+                                </li>
+                                @endif
                                 <li><a href="{{route('admin.posts')}}">Posts</a></li>
                             </ul>
                         </li>
 
+                        @if(auth()->user()->role != 'member')
                         <li>
                             <a href="{{route('admin.pages')}}">
                                 <i class="ri-file-4-fill"></i>
@@ -150,6 +159,7 @@
                                 <span>Site Info</span>
                             </a>
                         </li>
+                        @endif
 
                         <li class="vertical-header"></li>
 

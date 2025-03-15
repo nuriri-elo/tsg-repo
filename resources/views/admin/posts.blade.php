@@ -56,13 +56,10 @@
                                     <tr>
                                         @if($posts)
                                             @foreach ($posts as $rec)
+                                                @if(auth()->user()->role != 'member')
                                                 <tr>
                                                     <td>{{$loop->iteration}}</td>
-                                                    @if($rec->type == 'blog')
                                                     <td><a href="/b/{{$rec->link}}" target="_blank">{{$rec->title}}</a></td>
-                                                    @else
-                                                    <td><a href="/property/{{$rec->link}}" target="_blank">{{$rec->title}}</a></td>
-                                                    @endif
                                                     <td>{{$rec->user->name}}</td>
                                                     <td>{{$rec->category->title}}</td>
                                                     <td>{{$rec->created_at}}</td>
@@ -71,6 +68,21 @@
                                                     <td><a href="/dashboard/editPost/{{$rec->id}}"><button class="btn btn-success">Edit</button></a></td>
                                                     <td><a href="javascript:void(0)"><button class="btn btn-danger" onclick="deletePost('{{$rec->id}}')">Delete</button></a></td>
                                                 </tr>
+                                                @else
+                                                    @if(auth()->user()->id == $rec->user->id)
+                                                    <tr>
+                                                        <td>{{$loop->iteration}}</td>
+                                                        <td><a href="/b/{{$rec->link}}" target="_blank">{{$rec->title}}</a></td>
+                                                        <td>{{$rec->user->name}}</td>
+                                                        <td>{{$rec->category->title}}</td>
+                                                        <td>{{$rec->created_at}}</td>
+                                                        <td>{{$rec->views}}</td>
+                                                        <td><button onclick="setDraft('{{$rec->id}}')" class="btn btn-warning">Unpub</button></td>
+                                                        <td><a href="/dashboard/editPost/{{$rec->id}}"><button class="btn btn-success">Edit</button></a></td>
+                                                        <td><a href="javascript:void(0)"><button class="btn btn-danger" onclick="deletePost('{{$rec->id}}')">Delete</button></a></td>
+                                                    </tr>
+                                                    @endif
+                                                @endif
                                             @endforeach
                                         @endif
                                     </tr>

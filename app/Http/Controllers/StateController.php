@@ -25,19 +25,19 @@ class StateController extends Controller
 
 
     public function showSubNational()
-{
-    $northernStates = [
-        'Jigawa', 'Kaduna', 'Kano', 'Katsina', 'Kebbi', 'Sokoto', 'Zamfara', 
-        'Adamawa', 'Bauchi', 'Borno', 'Gombe', 'Taraba', 'Yobe', 'Niger', 'Kogi', 'Benue', 'Kwara', 'Plateau', 'FCT'
-    ];
+    {
+        $northernStates = [
+            'Jigawa', 'Kaduna', 'Kano', 'Katsina', 'Kebbi', 'Sokoto', 'Zamfara',
+            'Adamawa', 'Bauchi', 'Borno', 'Gombe', 'Taraba', 'Yobe', 'Niger', 'Kogi', 'Benue', 'Kwara', 'Plateau', 'FCT'
+        ];
 
-    $southernStates = [
-        'Abia', 'Anambra', 'Ebonyi', 'Enugu', 'Imo', 
-        'Akwa Ibom', 'Bayelsa', 'Cross River', 'Delta', 'Edo', 'Rivers', 
-        'Ekiti', 'Lagos', 'Ogun', 'Ondo', 'Osun', 'Oyo' 
-    ];
+        $southernStates = [
+            'Abia', 'Anambra', 'Ebonyi', 'Enugu', 'Imo',
+            'Akwa Ibom', 'Bayelsa', 'Cross River', 'Delta', 'Edo', 'Rivers',
+            'Ekiti', 'Lagos', 'Ogun', 'Ondo', 'Osun', 'Oyo'
+        ];
 
-    return view('sub-nationals', compact('northernStates', 'southernStates'));
-}
+        return view('sub-nationals', compact('northernStates', 'southernStates'));
+    }
 
 }
