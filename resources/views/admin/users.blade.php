@@ -34,7 +34,7 @@
             <div class="col-lg-12">
                 <div class="card m-b-30">
                     <div class="card-header">
-                        <h5 class="card-title">Admins</h5>
+                        <h5 class="card-title p-3">Admins</h5>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">

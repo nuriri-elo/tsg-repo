@@ -34,6 +34,7 @@ class AuthController extends Controller
         $user->password = Hash::make($validatedData['password']);
         $user->name = $validatedData['name'];
         $user->role = 'member';
+        $user->isBlocked = true;
 
         // Upload voter's card
         $image = $request->file('voter_card');
@@ -89,7 +90,7 @@ class AuthController extends Controller
                 return back()->with('error', 'Your account has been suspended. Kindly contact support.');
             }
 
-            if($user->verified == '0'){
+            if($user->isBlocked == true){
                 return back()->with('error', 'Your account has not been verified. Kindly check your inbox or spam folder for the verification mail that was sent to you.');
             }
 
