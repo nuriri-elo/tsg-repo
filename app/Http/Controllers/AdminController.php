@@ -45,17 +45,26 @@ class AdminController extends Controller
 
     public function users(Request $request)
     {
-        $users = User::paginate(30);
+        $users = User::where('role', 'admin')->paginate(30);
 
         $details = Setting::first();
 
         return view('admin.users', compact('users', 'details'))->with('title', 'users');
     }
 
+    public function members(Request $request)
+    {
+        $users = User::where('role', '!=', 'super admin')->paginate(30);
+
+        $details = Setting::first();
+
+        return view('admin.members', compact('users', 'details'))->with('title', 'users');
+    }
+
     public function approveMember(Request $request)
     {
         $user = User::findOrFail($request->id);
-        $user->verified = '1';
+        $user->isBlocked = false;
         $user->save();
 
         $message = '<p>Hello! We are pleased to inform you that your profile has been verified. You will now be able to access the members dashboard on your next login.<br>
@@ -77,7 +86,7 @@ class AdminController extends Controller
     public function disapproveMember(Request $request)
     {
         $user = User::findOrFail($request->id);
-        $user->role = '0';
+        $user->isBlocked = true;
         $user->save();
 
         $message = '<p>We regret to inform you that your profile has been disapproved. You can contact us if you think this is an error.<br>';
@@ -122,6 +131,69 @@ class AdminController extends Controller
                         <tr>
                             <th>Date Joined:</th>
                             <td>'.$member->created_at.'</td>
+                        </tr>
+                    </table>
+                    <div class="row d-flex">';
+                        $output .= '<div class="col">
+                            <button class="btn btn-warning" onclick="block('.$member->id.')">Block</button>
+                        </div>
+                        <div class="col">
+                            <button class="btn btn-danger" onclick="unblock('.$member->id.')">Unblock</button>
+                        </div>
+                    </div>
+                </div>
+            </div>';
+
+            echo $output;
+        }else{
+            echo '<p>Invalid profile</p>';
+        }
+    }
+
+    public function memberProfile(Request $request)
+    {
+        $member = User::findOrFail($request->id);
+        $output = "";
+        if($member)
+        {
+            $output .= '<div class="card m-auto">
+                <div class="card-header">
+                    <h5 class="text-center">'.$member->name.'\'s Profile</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm borderless">
+                        <tr>
+                            <th>Email:</th>
+                            <td>'.$member->email.'</td>
+                        </tr>
+                        <tr>
+                            <th>Phone:</th>
+                            <td>'.$member->phone.'</td>
+                        </tr>
+                        <tr>
+                        <tr>
+                            <th>Role:</th>
+                            <td>'.ucfirst($member->role).'</td>
+                        </tr>
+                        <tr>
+                            <th>Date Joined:</th>
+                            <td>'.$member->created_at.'</td>
+                        </tr>
+                        <tr>
+                            <th>State:</th>
+                            <td>'.$member->profile->state.'</td>
+                        </tr>
+                        <tr>
+                            <th>LGA:</th>
+                            <td>'.$member->profile->lga.'</td>
+                        </tr>
+                        <tr>
+                            <th>Ward:</th>
+                            <td>'.$member->profile->ward.'</td>
+                        </tr>
+                        <tr>
+                            <th>Voter\'s Card:</th>
+                            <td><a href="'.asset('storage/members_ids/'.$member->profile->vid).'" target="_blank" class="img-fluid">View Uploaded ID</a></td>
                         </tr>
                     </table>
                     <div class="row d-flex">';

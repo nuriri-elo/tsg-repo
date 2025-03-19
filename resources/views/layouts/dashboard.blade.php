@@ -100,15 +100,21 @@
                                 <i class="ri-user-6-fill"></i><span>Admins</span>
                             </a>
                         </li>
+
+                        <li>
+                            <a href="{{route('admin.members')}}">
+                                <i class="ri-team-fill"></i><span>Members</span>
+                            </a>
+                        </li>
                         @endif
 
                         @if(auth()->user()->role != 'member')
-                        <li>
+                        {{-- <li>
                             <a href="{{route('admin.teams')}}">
                                 <i class="ri-team-fill"></i>
                                 <span>Team</span>
                             </a>
-                        </li>
+                        </li> --}}
                         @endif
 
                         <li>
