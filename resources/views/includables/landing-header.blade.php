@@ -15,7 +15,7 @@
                     <ul>
                         <li><a href="{{ url('nationals') }}" class="{{ request()->is('nationals') ? 'active' : '' }}">National</a></li>
                         <li><a href="{{ url('sub-nationals') }}" class="{{ request()->is('sub-nationals') ? 'active' : '' }}">Sub-National</a></li>
-                        <li><a href="{{ url('regions') }}" class="{{ request()->is('regions') ? 'active' : '' }}">Regions</a></li>
+                        <li><a href="{{ url('region') }}" class="{{ request()->is('region') ? 'active' : '' }}">Regions</a></li>
                     </ul>
                 </li>
 

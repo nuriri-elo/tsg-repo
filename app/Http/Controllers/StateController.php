@@ -40,4 +40,16 @@ class StateController extends Controller
         return view('sub-nationals', compact('northernStates', 'southernStates'));
     }
 
+
+    public function showRegions()
+    {
+        $regions = [
+            'North Central', 'North East', 'North West',
+            'South East', 'South South', 'South West'
+        ];
+
+        return view('region', compact('regions'));
+    }
+
+
 }
