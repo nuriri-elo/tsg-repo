@@ -44,7 +44,7 @@ Route::controller(PostController::class)->group(function () {
 Route::group(['middleware' => 'guest'], function () {
     Route::controller(AuthController::class)->group(function () {
         Route::get('/login', 'login')->name('login');
-        // Route::get('/register', 'register')->name('register');
+        Route::get('/register', 'register')->name('individual.register');
         Route::get('/forgot-password', 'forgotPassword')->name('forgotPassword');
         Route::get('/verify-account/{email}/{password}', 'verifyAccount');
         Route::post('/register', 'handleRegistration')->name('handleRegistration');
