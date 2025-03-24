@@ -52,7 +52,7 @@
                             <div class="mb-3">
                                 <label for="state" class="form-label">State</label>
                                 <select class="form-control" id="state" name="state" required>
-                                    <option></option>
+                                    <option value="FCT">FCT</option>
                                 </select>
                             </div>
                         </div>
