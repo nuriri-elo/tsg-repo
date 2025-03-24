@@ -136,6 +136,9 @@ Route::get('/nationals', [StateController::class, 'index'])->name('nationals');
 
 Route::get('/sub-nationals', [StateController::class, 'showSubNational'])->name('sub-nationals');
 
+Route::get('/region', [StateController::class, 'showRegions'])->name('region');
+
+
 Route::get('/state-register/{state}', [StateController::class, 'showRegistrationForm'])->name('state.register');
 
 Route::get('/about', function () {
@@ -150,9 +153,6 @@ Route::get('/faq', function () {
     return view('faq');
 })->name('faq');
 
-// Route::get('/nationals', function () {
-//     return view('nationals');
-// })->name('nationals');
 
 Route::get('/group-reg', function () {
     return view('group-reg');
