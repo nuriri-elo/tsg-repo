@@ -36,7 +36,7 @@
 
                         Join us today and be part of the movement!
                     </p>
-                    <a href="#" class="btn btn-primary">Join Us</a>
+                    <a href="{{route('individual.register')}}" class="btn btn-primary">Join Us</a>
                 </div>
 
                 <!-- Image Column -->
