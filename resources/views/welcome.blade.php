@@ -158,16 +158,16 @@
                 <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
 
                     <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
-                        @if ($galleries)
-                            @foreach ($galleries as $gallery)
+                        @if ($events)
+                            @foreach ($events as $gallery)
                                 <div class="col-lg-4 col-md-6 portfolio-item isotope-item">
-                                    <img src="{{ asset('storage/images/' . $gallery->image->link) }}"
-                                        class="img-fluid" alt="{{ $gallery->image->title }}">
+                                    <a href="/b/{{ $gallery->link }}"><img src="{{ asset('storage/images/' . $gallery->thumbnail) }}"
+                                        class="img-fluid" alt="{{ $gallery->title }}"></a>
                                     <div class="portfolio-info">
-                                        <h4>{{ $gallery->image->title }}</h4>
-                                        <p>{{ $gallery->image->description }}</p>
-                                        <a href="{{ asset('storage/images/' . $gallery->image->link) }}"
-                                            title="App 1" data-gallery="portfolio-gallery-app"
+                                        <h4>{{ $gallery->title }}</h4>
+                                        <p>{{ $gallery->description }}</p>
+                                        <a href="{{ asset('storage/images/' . $gallery->thumbnail) }}"
+                                            title="{{$gallery->title}}" data-gallery="portfolio-gallery-app"
                                             class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
                                     </div>
                                 </div><!-- End Portfolio Item -->
@@ -182,9 +182,9 @@
 
         </section><!-- /Portfolio Section -->
 
-        <section class="renewed-hope-section text-white text-center py-5" 
+        <section class="renewed-hope-section text-white text-center py-5"
     style="background: url('assets/img/renewed.png') no-repeat center center/cover; position: relative;">
-    
+
     <!-- Dark Overlay -->
     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6);"></div>
 
@@ -196,7 +196,7 @@
                 <div class="card bg-transparent border-0">
                     <div class="card-body">
                     <h4><p style="font-size: 25px; font-weight: 500; color: white;">Empowering the Youth</p></h4>
-                    <p style="font-size: 18px; font-weight: 500; color: white;">Creating opportunities for young people through education, 
+                    <p style="font-size: 18px; font-weight: 500; color: white;">Creating opportunities for young people through education,
                     skills development, and employment programs to secure a brighter future.</p>
                     </div>
                 </div>
@@ -217,23 +217,23 @@
                     <div class="card-body">
                         <h4><p style="font-size: 25px; font-weight: 500; color: white;">Inclusive Governance</p></h4>
                         <p style="font-size: 18px; font-weight: 500; color: white;">
-                        Fostering transparency, accountability, and citizen participation to build a government 
+                        Fostering transparency, accountability, and citizen participation to build a government
                             that truly serves the people.</p>
                     </div>
                 </div>
             </div>
         </div>
-    </div> 
+    </div>
 
-           
+
                 <div class="card bg-transparent border-0 mt-5">
                     <div class="card-body">
                     <a href="https://www.tinubusupportgroup.com/uploads/apc_renewed_hope.pdf">
                         <h4><p style="font-size: 20px; font-weight: 500; color: yellow;">Download / View Renewed Hope PDF</p></h4></a>
-                
+
                     </div>
                 </div>
-     
+
 
 
 </section>
