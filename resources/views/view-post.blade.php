@@ -40,7 +40,7 @@
                   <ul>
                     <li class="d-flex align-items-center"><i class="bi bi-person"></i> <a href="#">{{$post->user->name}}</a></li>
                     <li class="d-flex align-items-center"><i class="bi bi-clock"></i> <a href="#"><time datetime="2020-01-01">{{$post->created_at}}</time></a></li>
-                    <li class="d-flex align-items-center"><i class="bi bi-chat-dots"></i> <a href="#">12 Comments</a></li>
+                    <li class="d-flex align-items-center"><i class="bi bi-chat-dots"></i> <a href="#">0 Comments</a></li>
                   </ul>
                 </div><!-- End meta top -->
 
@@ -56,12 +56,12 @@
                     <li><a href="#">{{$post->category ? $post->category->title : null}}</a></li>
                   </ul>
 
-                  <i class="bi bi-tags"></i>
+                  {{-- <i class="bi bi-tags"></i>
                   <ul class="tags">
                     <li><a href="#">Creative</a></li>
                     <li><a href="#">Tips</a></li>
                     <li><a href="#">Marketing</a></li>
-                  </ul>
+                  </ul> --}}
                 </div><!-- End meta bottom -->
 
               </article>
@@ -73,8 +73,8 @@
           <section id="comment-form" class="comment-form section">
             <div class="container">
 
-              <form action="">
-
+              <form action="" method="post">
+                @csrf
                 <h4>Post Comment</h4>
                 <p>Your email address will not be published. Required fields are marked * </p>
                 <div class="row">
@@ -97,7 +97,7 @@
                 </div>
 
                 <div class="text-center">
-                  <button type="submit" class="btn btn-primary">Post Comment</button>
+                  <button type="submit" disabled class="btn btn-primary">Post Comment</button>
                 </div>
 
               </form>

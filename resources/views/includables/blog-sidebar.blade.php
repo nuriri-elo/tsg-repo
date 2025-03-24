@@ -7,10 +7,9 @@
         <div class="search-widget widget-item">
 
             <h3 class="widget-title">Search</h3>
-            <form action="" id="searchForm">
-                @csrf
-                <input type="text" id="search-term">
-                <button type="submit" onclick="runSearch()" title="Search"><i class="bi bi-search"></i></button>
+            <form action="{{route('home.search')}}" id="searchForm">
+                <input type="text" name="query" id="search-term" required>
+                <button type="submit" title="Search"><i class="bi bi-search"></i></button>
             </form>
 
         </div>
@@ -59,24 +58,16 @@
         <!--/Recent Posts Widget -->
 
         <!-- Tags Widget -->
-        <div class="tags-widget widget-item">
+        {{-- <div class="tags-widget widget-item">
 
             <h3 class="widget-title">Tags</h3>
             <ul>
                 <li><a href="#">App</a></li>
                 <li><a href="#">IT</a></li>
-                <li><a href="#">Business</a></li>
-                <li><a href="#">Mac</a></li>
-                <li><a href="#">Design</a></li>
-                <li><a href="#">Office</a></li>
-                <li><a href="#">Creative</a></li>
-                <li><a href="#">Studio</a></li>
-                <li><a href="#">Smart</a></li>
-                <li><a href="#">Tips</a></li>
-                <li><a href="#">Marketing</a></li>
             </ul>
 
-        </div><!--/Tags Widget -->
+        </div> --}}
+        <!--/Tags Widget -->
 
     </div>
 
