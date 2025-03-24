@@ -19,7 +19,7 @@
                     </ul>
                 </li>
 
-                <li><a href="{{ url('individual.html') }}" class="{{ request()->is('individual.html') ? 'active' : '' }}">Individual Registration</a></li>
+                <li><a href="{{ url('individual-reg') }}" class="{{ request()->is('individual-reg') ? 'active' : '' }}">Individual Registration</a></li>
                 <li><a href="{{ route('faq') }}" class="{{ request()->is('faq') ? 'active' : '' }}">Faq</a></li>
                 <li><a href="{{ route('home.blog') }}" class="{{ request()->is('blog') ? 'active' : '' }}">Blog</a></li>
                 <li><a href="{{ route('home.pbat') }}" class="{{ request()->is('pbat') ? 'active' : '' }}">PBAT Achievements</a></li>
