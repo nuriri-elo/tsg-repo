@@ -256,20 +256,20 @@ class PostController extends Controller
         // Fetch latest posts
         $latest = Post::orderBy('id', 'desc')->limit(12)->get();
 
-        $link = $request->link;
+        $link = $request->category_link;
         $category = Category::where('link', $link)->first();
 
         if (!$category) {
             abort(404);
         }
 
-        $events = $category->posts()->latest()->paginate(12);
+        $posts = $category->posts()->latest()->paginate(12);
 
         $pages = $this->pages();
 
         $details = Setting::first();
 
-        return view('category', compact('category', 'events', 'categories', 'latest', 'pages', 'details'));
+        return view('view-category', compact('category', 'posts', 'categories', 'latest', 'pages', 'details'));
     }
 
     public function blog(Request $request)
