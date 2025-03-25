@@ -23,7 +23,7 @@
     <div class="row">
         @foreach ($regions as $state)
         <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
-            <a href="{{ route('state.register', ['state' => $state]) }}" class="text-decoration-none">
+            <a href="{{ route('state.register', ['state' => $state]) }}?type=zone" class="text-decoration-none">
                 <div class="card shadow-sm text-center p-4">
                     <h5 class="card-title">{{ $state }}</h5>
                 </div>
