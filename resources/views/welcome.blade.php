@@ -161,8 +161,11 @@
                         @if ($events)
                             @foreach ($events as $gallery)
                                 <div class="col-lg-4 col-md-6 portfolio-item isotope-item">
-                                    <a href="/b/{{ $gallery->link }}"><img src="{{ asset('storage/images/' . $gallery->thumbnail) }}"
-                                        class="img-fluid" alt="{{ $gallery->title }}"></a>
+                                    <a href="/b/{{ $gallery->link }}">
+                                        <img src="{{ asset('storage/images/' . $gallery->thumbnail) }}"
+                                        class="img-fluid" alt="{{ $gallery->title }}">
+                                        <h5 class="text-center">{{$gallery->title}}</h5>
+                                    </a>
                                     <div class="portfolio-info">
                                         <h4>{{ $gallery->title }}</h4>
                                         <p>{{ $gallery->description }}</p>
