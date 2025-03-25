@@ -180,6 +180,10 @@ class AdminController extends Controller
                             <td>'.$member->created_at.'</td>
                         </tr>
                         <tr>
+                            <th>Zone:</th>
+                            <td>'.$member->profile->zone.'</td>
+                        </tr>
+                        <tr>
                             <th>State:</th>
                             <td>'.$member->profile->state.'</td>
                         </tr>

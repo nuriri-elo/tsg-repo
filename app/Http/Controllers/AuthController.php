@@ -56,6 +56,7 @@ class AuthController extends Controller
         $profile->lga = $request->lga;
         $profile->ward = $request->ward;
         $profile->vid = $imageName;
+        $profile->zone = $request->zone;
 
         $profile->save();
 
