@@ -66,7 +66,13 @@
                                                     <td>{{$rec->views}}</td>
                                                     <td><button onclick="setDraft('{{$rec->id}}')" class="btn btn-warning">Unpub</button></td>
                                                     <td><a href="/dashboard/editPost/{{$rec->id}}"><button class="btn btn-success">Edit</button></a></td>
-                                                    <td><a href="javascript:void(0)"><button class="btn btn-danger" onclick="deletePost('{{$rec->id}}')">Delete</button></a></td>
+                                                    <td>
+                                                        <form method="post" id="form-{{$rec->id}}" action="{{ route('post.destroy', $rec->id) }}">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                        </form>
+                                                        <button onclick="deletePost({{ $rec->id }})" class="btn btn-danger">Delete</button>
+                                                    </td>
                                                 </tr>
                                                 @else
                                                     @if(auth()->user()->id == $rec->user->id)
@@ -79,7 +85,13 @@
                                                         <td>{{$rec->views}}</td>
                                                         <td><button onclick="setDraft('{{$rec->id}}')" class="btn btn-warning">Unpub</button></td>
                                                         <td><a href="/dashboard/editPost/{{$rec->id}}"><button class="btn btn-success">Edit</button></a></td>
-                                                        <td><a href="javascript:void(0)"><button class="btn btn-danger" onclick="deletePost('{{$rec->id}}')">Delete</button></a></td>
+                                                        <td>
+                                                            <form method="post" id="form-{{$rec->id}}" action="{{ route('post.destroy', $rec->id) }}">
+                                                                @csrf
+                                                                @method('DELETE')
+                                                            </form>
+                                                            <button onclick="deletePost({{ $rec->id }})" class="btn btn-danger">Delete</button>
+                                                        </td>
                                                     </tr>
                                                     @endif
                                                 @endif
@@ -245,6 +257,13 @@
                 ]
             });
         });
+
+        function deletePost(val)
+        {
+            if(confirm("Are you sure you want to delete this post?")){
+                document.getElementById('form-' + val).submit();
+            }
+        }
 
     </script>
     @endpush

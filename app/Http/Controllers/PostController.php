@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Image;
 use App\Models\Page;
 use App\Models\Setting;
+use Exception;
 use Illuminate\Support\Facades\DB;
 
 class PostController extends Controller
@@ -163,17 +164,16 @@ class PostController extends Controller
         }
     }
 
-    public function deletePost(Request $request)
+    public function destroy(Request $request)
     {
-        $pid = $request->pid;
-
-	    $sql = "DELETE FROM blogs WHERE id = ?";
-        $post = Post::find($pid);
-	    if($post->delete()){
-	        return back();
-	    }else{
-	        echo '<script>alert("The server was unable to handle your request!");history.back();</script>';
-	    }
+        $post = Post::find($request->id);
+	    try{
+            $post->delete();
+            return back();
+        }catch(Exception $e)
+        {
+            return back()->with('error', 'Unable to delete post. Error: '.$e->getMessage());
+        }
     }
 
     public function unpublishPost(Request $request)

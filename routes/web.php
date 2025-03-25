@@ -86,6 +86,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('/dashboard/editPost/{post_id}', 'edit')->name('admin.editPost');
         Route::post('/dashboard/editPost/{post_id}', 'update');
         Route::post('/dashboard/savePost', 'store')->name('admin.savePost');
+        Route::delete('/dashboard/dlete-post/{id}', 'destroy')->name('post.destroy');
     });
     Route::controller(SettingController::class)->group(function () {
         Route::get('/dashboard/settings', 'index')->name('admin.settings');
