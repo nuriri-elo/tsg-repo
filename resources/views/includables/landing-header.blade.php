@@ -11,7 +11,7 @@
                 <li><a href="{{ url('/') }}" class="{{ request()->is('/') ? 'active' : '' }}">Home</a></li>
                 <li><a href="{{ route('about') }}" class="{{ request()->is('about') ? 'active' : '' }}">About</a></li>
                 <li class="dropdown">
-                    <a href="{{ url('group-reg') }}" class="{{ request()->is('group-reg') ? 'active' : '' }}">Group Registration<i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                    <a href="#">Group Registration<i class="bi bi-chevron-down toggle-dropdown"></i></a>
                     <ul>
                         <li><a href="{{ url('nationals') }}" class="{{ request()->is('nationals') ? 'active' : '' }}">National</a></li>
                         <li><a href="{{ url('sub-nationals') }}" class="{{ request()->is('sub-nationals') ? 'active' : '' }}">Sub-National</a></li>
