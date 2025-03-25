@@ -31,7 +31,7 @@
                 <div class="col-lg-12 col-xl-4">
                     <div class="card m-b-30 border-info">
                         <div class="card-header">
-                            <h5 class="card-title mb-0">Admins</h5>
+                            <h5 class="card-title mb-0">Members</h5>
                         </div>
                         <div class="card-body pb-0">
                             <div class="row align-items-center">
@@ -52,7 +52,7 @@
                         <div class="card-body pb-0">
                             <div class="row align-items-center">
                                 <div class="col-6">
-                                    <h4>0</h4>
+                                    <h4>{{$totalPosts}}</h4>
                                 </div>
                             </div>
                         </div>
