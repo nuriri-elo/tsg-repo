@@ -18,11 +18,10 @@ class StateController extends Controller
         return view('nationals', compact('states'));
     }
 
-    public function showRegistrationForm($state)
+    public function showRegistrationForm(Request $request, $state)
     {
-        return view('state_register', compact('state'));
+        return view('state_register', compact('state', 'request'));
     }
-
 
     public function showSubNational()
     {

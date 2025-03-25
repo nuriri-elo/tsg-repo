@@ -12,7 +12,7 @@
             <h3 class="text-center">Northern Region</h3>
             <div class="list-group">
                 @foreach($northernStates as $state)
-                    <a href="{{ route('state.register', ['state' => $state]) }}" class="list-group-item list-group-item-action">
+                    <a href="{{ route('state.register', ['state' => $state]) }}?type=state" class="list-group-item list-group-item-action">
                         {{ $state }}
                     </a>
                 @endforeach
@@ -24,7 +24,7 @@
             <h3 class="text-center">Southern Region</h3>
             <div class="list-group">
                 @foreach($southernStates as $state)
-                    <a href="{{ route('state.register', ['state' => $state]) }}" class="list-group-item list-group-item-action">
+                    <a href="{{ route('state.register', ['state' => $state]) }}?type=state" class="list-group-item list-group-item-action">
                         {{ $state }}
                     </a>
                 @endforeach

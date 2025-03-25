@@ -37,7 +37,7 @@
                         {{ Session::get('success') }}
                     </div>
                 @endif
-                <form method="post" action="" class="mt-3">
+                <form action="{{route('handleRegistration')}}" method="POST" enctype="multipart/form-data" class="mt-3">
                     @csrf
                     <h2 class="h3 mb-3 fw-normal text-center">Please Register</h2>
                     <div class="row">
@@ -50,9 +50,61 @@
 
                         <div class="col-md-6">
                             <div class="mb-3">
-                                <label for="state" class="form-label">State</label>
-                                <select class="form-control" id="state" name="state" required>
-                                    <option value="FCT">FCT</option>
+                                <label class="form-label">State</label>
+                                <select name="state" class="form-select" id="state">
+                                    <option value="">Select State</option>
+                                    <option value="Abia">Abia</option>
+                                    <option value="Adamawa">Adamawa</option>
+                                    <option value="Akwa Ibom">Akwa Ibom</option>
+                                    <option value="Anambra">Anambra</option>
+                                    <option value="Bauchi">Bauchi</option>
+                                    <option value="Bayelsa">Bayelsa</option>
+                                    <option value="Benue">Benue</option>
+                                    <option value="Borno">Borno</option>
+                                    <option value="Cross_river">Cross River</option>
+                                    <option value="Delta">Delta</option>
+                                    <option value="Ebonyi">Ebonyi</option>
+                                    <option value="Edo">Edo</option>
+                                    <option value="Ekiti">Ekiti</option>
+                                    <option value="Enugu">Enugu</option>
+                                    <option value="Gombe">Gombe</option>
+                                    <option value="Imo">Imo</option>
+                                    <option value="Jigawa">Jigawa</option>
+                                    <option value="Kaduna">Kaduna</option>
+                                    <option value="Kano">Kano</option>
+                                    <option value="Katsina">Katsina</option>
+                                    <option value="Kebbi">Kebbi</option>
+                                    <option value="Kogi">Kogi</option>
+                                    <option value="Kwara">Kwara</option>
+                                    <option value="Lagos">Lagos</option>
+                                    <option value="Nasarawa">Nasarawa</option>
+                                    <option value="Niger">Niger</option>
+                                    <option value="Ogun">Ogun</option>
+                                    <option value="Ondo">Ondo</option>
+                                    <option value="Osun">Osun</option>
+                                    <option value="Oyo">Oyo</option>
+                                    <option value="Plateau">Plateau</option>
+                                    <option value="Rivers">Rivers</option>
+                                    <option value="Sokoto">Sokoto</option>
+                                    <option value="Taraba">Taraba</option>
+                                    <option value="Yobe">Yobe</option>
+                                    <option value="Zamfara">Zamfara</option>
+                                    <option value="FCT">Federal Capital Territory (FCT)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="zone" class="form-label">Geo Political Zone</label>
+                                <select name="zone" class="form-select" id="zone">
+                                    <option value="">Select Geopolitical Zone</option>
+                                    <option value="North Central">North Central</option>
+                                    <option value="North East">North East</option>
+                                    <option value="North West">North West</option>
+                                    <option value="South East">South East</option>
+                                    <option value="South South">South South</option>
+                                    <option value="South West">South West</option>
                                 </select>
                             </div>
                         </div>
