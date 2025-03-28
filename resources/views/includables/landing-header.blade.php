@@ -20,6 +20,16 @@
                 </li>
 
                 <li><a href="{{ route('individual.register') }}" class="{{ request()->is('individual') ? 'active' : '' }}">Individual Registration</a></li>
+
+                <li class="dropdown">
+                    <a href="#">Events<i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                    <ul>
+                        <li><a href="{{ url('past-events') }}" class="{{ request()->is('past-events') ? 'active' : '' }}">Past Events</a></li>
+                        <li><a href="{{ url('future-events') }}" class="{{ request()->is('future-events') ? 'active' : '' }}">Future Events</a></li>
+            
+                    </ul>
+                </li>
+
                 <li><a href="{{ route('faq') }}" class="{{ request()->is('faq') ? 'active' : '' }}">Faq</a></li>
                 <li><a href="{{ route('home.blog') }}" class="{{ request()->is('blog') ? 'active' : '' }}">Blog</a></li>
                 <li><a href="{{ route('home.pbat') }}" class="{{ request()->is('pbat') ? 'active' : '' }}">PBAT Achievements</a></li>

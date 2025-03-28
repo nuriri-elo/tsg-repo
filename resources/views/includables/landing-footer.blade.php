@@ -4,12 +4,18 @@
       <div class="row gy-4">
         <div class="col-lg-4 col-md-6 footer-about">
           <a href="index.html" class="logo d-flex align-items-center">
-            <span class="sitename">TSG</span>
-          </a>
+            <span class="sitename">Tinubu Support Group</span>
+             </a>
+             <p>To build a united and progressive Nigeria through<br>
+                the leadership and governance principles of <br>
+                President Bola Ahmed Tinubu.</p>
+        
           <div class="footer-contact pt-3">
-            <p>Maitama</p>
+          <p><h4>Office Address</h4></p>
+            <p>NO 2, Kainji Crescent off lake chad. Maitama, FCT Abuja</p>
             <p>FCT Abuja</p>
-            <p class="mt-3"><strong>Phone:</strong> <span>+2348093387551 </span></p>
+            <p class="mt-3"><strong>Phone:</strong> <span>08132555542. 08121395792 </span></p>
+            <p> <span>08120448249, 08069655861</span></p>
             <p><strong>Email:</strong> <span>info@tinubusupportgroup.com</span></p>
           </div>
           <div class="social-links d-flex mt-4">
