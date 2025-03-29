@@ -180,7 +180,7 @@
                         </div>
                     </div>
 
-                    <!-- Right Column: Grid of 2x2 -->
+                    <!-- Right Column: Grid of 2x2
                     <div class="col-lg-4 col-md-6 mb-4">
                         <div class="card shadow">
                             <div class="card-body">
@@ -194,7 +194,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
 
                 </div>
             </div>
