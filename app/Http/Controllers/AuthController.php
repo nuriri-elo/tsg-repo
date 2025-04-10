@@ -33,7 +33,12 @@ class AuthController extends Controller
         $user->phone = $validatedData['tel'];
         $user->password = Hash::make($validatedData['password']);
         $user->name = $validatedData['name'];
-        $user->role = 'member';
+        if($request->reg_type == 'leader')
+        {
+            $user->role = 'leader';
+        }else{
+            $user->role = 'member';
+        }
         $user->isBlocked = true;
 
         // Upload voter's card
@@ -57,6 +62,13 @@ class AuthController extends Controller
         $profile->ward = $request->ward;
         $profile->vid = $imageName;
         $profile->zone = $request->zone;
+
+        if($request->reg_type == 'leader')
+        {
+            $profile->organization = $request->orgName;
+            $profile->headquarter = $request->orgHeadquarter;
+            $profile->org_address = $request->orgAddress;
+        }
 
         $profile->save();
 

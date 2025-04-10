@@ -30,6 +30,7 @@
                         @if($request->input('type') == 'state')
                         <input name="state" value="{{ $state }}" type="hidden">
                         @else
+                        <input name="reg_type" value="leader" type="hidden">
                         <div class="mb-3">
                             <label class="form-label">State</label>
                             <select name="state" class="form-select" id="state">
@@ -75,9 +76,36 @@
                         </div>
                         @endif
                         <div class="mb-3">
-                            <label for="name" class="form-label">Full Name</label>
+                            <label for="org-name" class="form-label">Name of Organization</label>
+                            <input type="text" class="form-control" id="org-name" name="orgName" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="org-hqtr" class="form-label">Organization HDQTR</label>
+                            <input type="text" class="form-control" id="org-hqtr" name="orgHeadquarter" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="org-address" class="form-label">Address of Organization</label>
+                            <input type="text" class="form-control" id="org-address" name="orgAddress" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Full Name of Leader</label>
                             <input type="text" class="form-control" id="name" name="name" required>
                         </div>
+
+                        <div class="mb-3">
+                            <label for="position" class="form-label">Designation of Leader</label>
+                            <select name="position" class="form-select" id="position">
+                                <option value=""></option>
+                                <option value="Chairman">Chairman</option>
+                                <option value="National Coordinator">National Coordinator</option>
+                                <option value="Director General">Director General</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+
                         @if($request->input('type') == 'zone')
                         <input name="zone" value="{{ $state }}" type="hidden">
                         @else
