@@ -72,7 +72,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('/dashboard/transactions', 'transactions')->name('admin.transactions');
     });
     Route::controller(AuthController::class)->group(function () {
-        Route::post('/dashboard/users', 'register')->name('admin.addAdmin');
+        Route::post('/dashboard/users', 'addAdmin')->name('admin.addAdmin');
     });
     Route::controller(CategoryController::class)->group(function () {
         Route::post('/dashboard/addCategory', 'addCategory')->name('admin.addCategory');
