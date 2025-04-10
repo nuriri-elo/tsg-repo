@@ -17,7 +17,7 @@
                 </div>
             </div>
             <div class="card-body">
-                <div class="col-md-12">{{$msg}}</div>
+                <div class="col-md-12">{!!$msg!!}</div>
             </div>
         </div>
     </div>

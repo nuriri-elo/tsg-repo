@@ -80,21 +80,21 @@ class AuthController extends Controller
 
     public function addAdmin(Request $request)
     {
-        $validatedData = $request->validate([
-            'email' => 'required|email|unique:users,email',
-            'phone' => 'required|string|unique:users,phone',
-            'name' => 'required|min:3|max:50',
-        ]);
-        $password = ucfirst(uniqid());
-        $user = new User();
-        $user->email = $validatedData['email'];
-        $user->phone = $validatedData['phone'];
-        $user->password = Hash::make($password);
-        $user->name = $validatedData['name'];
-
-        $user->role = 'admin';
-
         try{
+            $validatedData = $request->validate([
+                'email' => 'required|email|unique:users,email',
+                'phone' => 'required|string|unique:users,phone',
+                'name' => 'required|min:3|max:50',
+            ]);
+            $password = ucfirst(uniqid());
+            $user = new User();
+            $user->email = $validatedData['email'];
+            $user->phone = $validatedData['phone'];
+            $user->password = Hash::make($password);
+            $user->name = $validatedData['name'];
+
+            $user->role = 'admin';
+
             $user->save();
             $msg = '<p>Dear, '.$user->name.'</p>';
             $msg .= '<p>You have been made an <b>Admin</b> on TSG Website. On your next login, you will be accessing the Admin Dashboard Page.</p>';
@@ -107,7 +107,7 @@ class AuthController extends Controller
             Mail::to($user->email)->send(new Notification($msg));
             return redirect()->back()->with('success', 'An invitation mail has been sent to the user.');
         }catch(Exception $e){
-            return redirect()->back()->with('error', 'An unexpected error occured. Try again.');
+            return redirect()->back()->with('error', 'An unexpected error occured. Try again. '.$e->getMessage());
         }
     }
 
@@ -145,11 +145,7 @@ class AuthController extends Controller
 
             if(Auth::attempt($credentials)){
                 $request->session()->regenerate();
-                if($user->role == 'admin'){
-                    return redirect()->intended('admin');
-                }else{
-                    return redirect()->intended('/dashboard');
-                }
+                return redirect()->intended('/dashboard');
             }
 
             return back()->with('error', 'Either the email or password is not correct. Try again...');
