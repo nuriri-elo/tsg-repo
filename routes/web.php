@@ -13,6 +13,7 @@ use App\Http\Controllers\ImageController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SliderController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\HousingOptionController;
 use App\Http\Controllers\ProfileController;
@@ -29,6 +30,7 @@ Route::controller(HomeController::class)->group(function () {
     Route::get('/contact', 'contact')->name('home.contact');
     Route::post('/contact', 'submitContactForm')->name('contact.submit');
     Route::get('/search', 'search')->name('home.search');
+    Route::get('/events', 'events')->name('home.events');
     Route::get('/under-maintenance', 'maintenance')->name('home.maintenance');
 });
 
@@ -81,6 +83,13 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('/dashboard/delete-category/{id}', 'destroy')->name('admin.deleteCategory');
         Route::get('/dashboard/get-category/{id}', 'getCategory');
         Route::post('/dashboard/update-category', 'update')->name('admin.updateCategory');
+    });
+    Route::controller(EventController::class)->group(function () {
+        Route::post('/dashboard/addEvent', 'store')->name('admin.addEvent');
+        Route::get('/dashboard/events', 'index')->name('admin.events');
+        Route::get('/dashboard/delete-event/{id}', 'destroy')->name('admin.deleteEvent');
+        Route::get('/dashboard/get-event/{id}', 'getEvent');
+        Route::post('/dashboard/update-event', 'update')->name('admin.updateEvent');
     });
     Route::controller(PostController::class)->group(function () {
         Route::get('/dashboard/posts', 'index')->name('admin.posts');

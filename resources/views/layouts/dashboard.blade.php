@@ -132,6 +132,13 @@
                         </li>
 
                         <li>
+                            <a href="{{route('admin.events')}}">
+                                <i class="ri-file-list-line"></i>
+                                <span>Events</span>
+                            </a>
+                        </li>
+
+                        <li>
                             <a href="javascript:void(0)">
                                 <i class="ri-file-list-line"></i><span>Posts</span>
                             <i class="ri-arrow-right-s-line"></i>
