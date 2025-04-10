@@ -40,6 +40,7 @@
                 <form action="{{route('handleRegistration')}}" method="POST" enctype="multipart/form-data" class="mt-3">
                     @csrf
                     <h2 class="h3 mb-3 fw-normal text-center">Please Register</h2>
+                    <input name="reg_type" value="member" type="hidden">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="mb-3">

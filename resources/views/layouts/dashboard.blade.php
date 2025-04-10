@@ -102,10 +102,17 @@
                         </li>
 
                         <li>
+                            <a href="{{route('admin.leaders')}}">
+                                <i class="ri-team-fill"></i><span>Leaders</span>
+                            </a>
+                        </li>
+
+                        <li>
                             <a href="{{route('admin.members')}}">
                                 <i class="ri-team-fill"></i><span>Members</span>
                             </a>
                         </li>
+
                         @endif
 
                         @if(auth()->user()->role != 'member')
