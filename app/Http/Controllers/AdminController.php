@@ -54,11 +54,24 @@ class AdminController extends Controller
 
     public function members(Request $request)
     {
-        $users = User::where('role', '!=', 'super admin')->paginate(30);
+        $users = User::where('role', 'member')->paginate(30);
 
         $details = Setting::first();
 
-        return view('admin.members', compact('users', 'details'))->with('title', 'users');
+        $sub_title = "Members";
+
+        return view('admin.members', compact('users', 'details', 'sub_title'))->with('title', 'users');
+    }
+
+    public function leaders(Request $request)
+    {
+        $users = User::where('role', 'leader')->paginate(30);
+
+        $details = Setting::first();
+
+        $sub_title = "Leaders";
+
+        return view('admin.members', compact('users', 'details', 'sub_title'))->with('title', 'users');
     }
 
     public function approveMember(Request $request)

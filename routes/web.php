@@ -64,6 +64,7 @@ Route::group(['middleware' => 'auth'], function () {
     Route::controller(AdminController::class)->group(function () {
         Route::get('/dashboard/users', 'users')->name('admin.users');
         Route::get('/dashboard/members', 'members')->name('admin.members');
+        Route::get('/dashboard/leaders', 'leaders')->name('admin.leaders');
         Route::get('/dashboard/view-profile/{id}', 'profile');
         Route::get('/dashboard/member-profile/{id}', 'memberProfile');
         Route::get('/dashboard/make-admin/{id}', 'makeAdmin');

@@ -12,7 +12,7 @@
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="{{route('admin.home')}}">Admin</a></li>
                         <li class="breadcrumb-item">Members</li>
-                        <li class="breadcrumb-item active" aria-current="page">Manage Members</li>
+                        <li class="breadcrumb-item active" aria-current="page">Manage {{$sub_title ? $sub_title : 'Admins'}}</li>
                     </ol>
                 </div>
             </div>
@@ -29,7 +29,7 @@
             <div class="col-lg-12">
                 <div class="card m-b-30">
                     <div class="card-header">
-                        <h5 class="card-title p-3">Members</h5>
+                        <h5 class="card-title p-3">{{$sub_title ? $sub_title : 'Admins'}}</h5>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">

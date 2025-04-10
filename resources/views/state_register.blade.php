@@ -27,10 +27,10 @@
                     <h2 class="text-center">Register in {{ $state }}</h2>
                     <form action="{{route('handleRegistration')}}" method="POST" enctype="multipart/form-data">
                         @csrf
+                        <input name="reg_type" value="leader" type="hidden">
                         @if($request->input('type') == 'state')
                         <input name="state" value="{{ $state }}" type="hidden">
                         @else
-                        <input name="reg_type" value="leader" type="hidden">
                         <div class="mb-3">
                             <label class="form-label">State</label>
                             <select name="state" class="form-select" id="state">
