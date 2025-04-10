@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\Notification;
 use App\Models\Category;
+use App\Models\Event;
 use App\Models\Faq;
 use Illuminate\Http\Request;
 use App\Models\Gallery;
@@ -22,6 +23,12 @@ class HomeController extends Controller
     {
         $pages = Page::where('title', '!=', 'About Us')->get();
         return $pages;
+    }
+
+    public function events()
+    {
+        $events = Event::all();
+        return view('event', compact('events'));
     }
 
     public function updateSiteViews(){
