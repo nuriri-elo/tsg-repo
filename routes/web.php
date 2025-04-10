@@ -64,6 +64,7 @@ Route::group(['middleware' => 'auth'], function () {
     Route::controller(AdminController::class)->group(function () {
         Route::get('/dashboard/users', 'users')->name('admin.users');
         Route::get('/dashboard/members', 'members')->name('admin.members');
+        Route::get('/dashboard/leaders', 'leaders')->name('admin.leaders');
         Route::get('/dashboard/view-profile/{id}', 'profile');
         Route::get('/dashboard/member-profile/{id}', 'memberProfile');
         Route::get('/dashboard/make-admin/{id}', 'makeAdmin');
@@ -72,7 +73,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('/dashboard/transactions', 'transactions')->name('admin.transactions');
     });
     Route::controller(AuthController::class)->group(function () {
-        Route::post('/dashboard/users', 'register')->name('admin.addAdmin');
+        Route::post('/dashboard/users', 'addAdmin')->name('admin.addAdmin');
     });
     Route::controller(CategoryController::class)->group(function () {
         Route::post('/dashboard/addCategory', 'addCategory')->name('admin.addCategory');

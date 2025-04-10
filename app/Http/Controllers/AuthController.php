@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\Notification;
 use App\Models\Profile;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Setting;
+use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
 class AuthController extends Controller
@@ -33,7 +36,12 @@ class AuthController extends Controller
         $user->phone = $validatedData['tel'];
         $user->password = Hash::make($validatedData['password']);
         $user->name = $validatedData['name'];
-        $user->role = 'member';
+        if($request->reg_type == 'leader')
+        {
+            $user->role = 'leader';
+        }else{
+            $user->role = 'member';
+        }
         $user->isBlocked = true;
 
         // Upload voter's card
@@ -58,9 +66,49 @@ class AuthController extends Controller
         $profile->vid = $imageName;
         $profile->zone = $request->zone;
 
+        if($request->reg_type == 'leader')
+        {
+            $profile->organization = $request->orgName;
+            $profile->headquarter = $request->orgHeadquarter;
+            $profile->org_address = $request->orgAddress;
+        }
+
         $profile->save();
 
         return back()->with('success', 'Registration successful!');
+    }
+
+    public function addAdmin(Request $request)
+    {
+        try{
+            $validatedData = $request->validate([
+                'email' => 'required|email|unique:users,email',
+                'phone' => 'required|string|unique:users,phone',
+                'name' => 'required|min:3|max:50',
+            ]);
+            $password = ucfirst(uniqid());
+            $user = new User();
+            $user->email = $validatedData['email'];
+            $user->phone = $validatedData['phone'];
+            $user->password = Hash::make($password);
+            $user->name = $validatedData['name'];
+
+            $user->role = 'admin';
+
+            $user->save();
+            $msg = '<p>Dear, '.$user->name.'</p>';
+            $msg .= '<p>You have been made an <b>Admin</b> on TSG Website. On your next login, you will be accessing the Admin Dashboard Page.</p>';
+
+            $msg .= '<p>Your login details are:</p>';
+            $msg .= '<p>Email: '.$user->email.'</p>';
+            $msg .= '<p>Password: '.$password.'</p>';
+
+            $msg .= '<p>Regards,<br>TSG Team</p>';
+            Mail::to($user->email)->send(new Notification($msg));
+            return redirect()->back()->with('success', 'An invitation mail has been sent to the user.');
+        }catch(Exception $e){
+            return redirect()->back()->with('error', 'An unexpected error occured. Try again. '.$e->getMessage());
+        }
     }
 
     public function login(){
@@ -97,11 +145,7 @@ class AuthController extends Controller
 
             if(Auth::attempt($credentials)){
                 $request->session()->regenerate();
-                if($user->role == 'admin'){
-                    return redirect()->intended('admin');
-                }else{
-                    return redirect()->intended('/dashboard');
-                }
+                return redirect()->intended('/dashboard');
             }
 
             return back()->with('error', 'Either the email or password is not correct. Try again...');

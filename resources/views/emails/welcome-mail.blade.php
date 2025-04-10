@@ -11,18 +11,20 @@
         <div class="card">
             <div class="card-header bg-primary text-white">
                 <div class="row text-center" style="width:100%;text-align:center">
-                    <div class="col-md-4 m-auto text-center"><img src="https://muhammadrasulullahcentre.com.ng/storage/images/logo.png" alt="Logo" style="max-width: 150px; margin-bottom: 15px;"></div>
+                    <div class="col-md-4 m-auto text-center">
+                        <img src="{{asset('assets/img/tsg-logo.png')}}" class="img-fluid m-auto" style="height: 70px" alt="logo">
+                    </div>
                 </div>
             </div>
             <div class="card-body">
                 <p>Dear {{ $user->fname }},</p>
 
-                <p>Thank you for registering with us!</p>
+                <p>Thank you for joining us!</p>
 
                 <p>We're thrilled to welcome you.</p>
 
                 <p>Explore our site to discover exciting contents and stay informed about our upcoming events. If you have any questions or need assistance, feel free to reach out to our support team.</p>
-                
+
                 <p>Best regards,</p>
                 <p>The {{ config('app.name') }} Team</p>
             </div>

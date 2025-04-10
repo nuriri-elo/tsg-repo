@@ -12,13 +12,13 @@ use Illuminate\Queue\SerializesModels;
 class Notification extends Mailable
 {
     use Queueable, SerializesModels;
-    public $data;
+    public $msg;
     /**
      * Create a new message instance.
      */
-    public function __construct($data)
+    public function __construct($msg)
     {
-        $this->data = $data;
+        $this->msg = $msg;
     }
 
     /**
@@ -27,7 +27,7 @@ class Notification extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Notification from Havencresthousing.co.uk',
+            subject: 'Notification from '.$_ENV['APP_NAME'],
         );
     }
 
@@ -36,21 +36,9 @@ class Notification extends Mailable
      */
     public function content(): Content
     {
-        if($this->data['type'] == 'Referral')
-        {
-            return new Content(
-                view: 'emails.referral-notification',
-            );
-        }elseif($this->data['type'] == 'Contact')
-        {
-            return new Content(
-                view: 'emails.contact-notification-mail',
-            );
-        }else{
-            return new Content(
-                view: 'emails.notification-mail',
-            );
-        }
+        return new Content(
+            view: 'emails.notification-mail',
+        );
     }
 
     /**
