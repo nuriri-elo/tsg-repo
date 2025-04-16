@@ -41,6 +41,7 @@
                                     <th>Email</th>
                                     <th>Phone</th>
                                     <th>Role</th>
+                                    <th>Status</th>
                                     <th>Joined On</th>
                                     <th>Info</th>
                                 </tr>
@@ -48,6 +49,14 @@
                                 <tbody>
                                     @if($users)
                                         @foreach($users as $key => $user)
+                                        @php
+                                            $status = $user->isBlocked;
+                                            if($status < 1){
+                                                $stmt = "Approved";
+                                            }else{
+                                                $stmt = "Disapproved";
+                                            }
+                                        @endphp
                                         <tr>
                                             <td>{{($key + 1)}}</td>
                                             <td>{{$user->name}}</td>
@@ -56,6 +65,7 @@
                                             <td>
                                                 {{ucfirst($user->role)}}
                                             </td>
+                                            <td>{{$stmt}}</td>
                                             <td>{{$user->created_at}}</td>
                                             <td><a href="javascript:void(0)"><btn class="btn btn-info" data-toggle="modal" data-target=".profile-modal" onclick="viewProfile({{$user->id}})"><i class="fa fa-eye"></i></btn></a></td>
                                         </tr>
