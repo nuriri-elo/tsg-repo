@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Profile;
 use App\Models\Setting;
+use App\Models\User;
+use Exception;
 use Illuminate\Http\Request;
 
 class ProfileController extends Controller
@@ -53,9 +55,58 @@ class ProfileController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request)
     {
-        //
+        try {
+            // Validate incoming request data
+            $validatedData = $request->validate([
+                'tel' => 'required|string|unique:users,phone,' . $request->user_id,
+                'name' => 'required|min:3|max:50',
+                'voter_card' => 'nullable|image|max:2048',
+            ]);
+
+            // Get the user
+            $user = User::findOrFail($request->user_id);
+            $user->phone = $validatedData['tel'];
+            $user->name = $validatedData['name'];
+            $user->save();
+
+            // Initialize image name
+            $imageName = null;
+
+            // Handle optional voter card upload
+            if ($request->hasFile('voter_card')) {
+                $image = $request->file('voter_card');
+                $imageName = uniqid() . '.' . $image->extension();
+
+                // Store the image
+                if (!$image->storeAs('members_ids', $imageName, 'public')) {
+                    return back()->with('error', 'Image upload failed. Please try again.');
+                }
+            }
+
+            // Get or create the profile
+            $profile = Profile::firstOrNew(['user_id' => $user->id]);
+
+            $profile->state = $request->state;
+            $profile->lga = $request->lga;
+            $profile->ward = $request->ward;
+            $profile->zone = $request->zone;
+
+            if ($imageName) {
+                $profile->vid = $imageName;
+            }
+
+            $profile->organization = $request->orgName;
+            $profile->headquarter = $request->orgHeadquarter;
+            $profile->org_address = $request->orgAddress;
+
+            $profile->save();
+
+            return back()->with('success', 'Profile updated successfully!');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Profile update failed! Error: ' . $e->getMessage());
+        }
     }
 
     /**

@@ -56,7 +56,7 @@
                                             <td>{{$team['name']}}</td>
                                             <td>{{$team['phone']}}</td>
                                             <td>{{$team['email']}}</td>
-                                            <td>{{$team['position']}}</td>
+                                            <td>{{$team['role']}}</td>
                                             <td>{{$team['created_at']}}</td>
                                             <td>{{$team['updated_at']}}</td>
                                             <td><div class="btn-group" role="group" aria-label="action buttons">
@@ -100,7 +100,7 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <form method="post" action="{{route('admin.addTeam')}}">
+                    <form method="post" action="{{route('admin.addTeam')}}" enctype="multipart/form-data">
                         @csrf
                         <div class="col-md-12">
                             <div class="mb-3">
@@ -120,53 +120,75 @@
                                 <input type="text" class="form-control" value="{{auth()->user()->profile->org_address}}" id="org-address" name="orgAddress" required>
                             </div>
                         </div>
-                        <div class="form-group mb-2">
-                            <label>Name</label>
-                            <input type="text" name="name" class="form-control" required="required">
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label>Name</label>
+                                <input type="text" name="name" class="form-control" required="required">
+                            </div>
                         </div>
-                        <div class="form-group mb-2">
-                            <label>Phone</label>
-                            <input type="tel" name="tel" class="form-control" required="required">
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label>Phone</label>
+                                <input type="tel" name="tel" class="form-control" required="required">
+                            </div>
                         </div>
-                        <div class="form-group mb-2">
-                            <label>Email</label>
-                            <input type="email" name="email" class="form-control" required="required">
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label>Email</label>
+                                <input type="email" name="email" class="form-control" required="required">
+                            </div>
                         </div>
-                        <div class="mb-3">
-                            <label for="voter_card" class="form-label">Voter's Card(Image only)</label>
-                            <input type="file" class="form-control" id="voter_card" name="voter_card" required>
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label for="voter_card" class="form-label">Voter's Card(Image only)</label>
+                                <input type="file" class="form-control" id="voter_card" name="voter_card" required>
+                            </div>
                         </div>
-                        <div class="form-group mb-2">
-                            <label class="form-label">State</label>
-                            <select name="state" class="form-control" id="state">
-                                <option value="{{auth()->user()->profile->state}}">{{auth()->user()->profile->state}}</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group mb-2">
-                            <label for="zone" class="form-label">Geo Political Zone</label>
-                            <select name="zone" class="form-control" id="zone">
-                                <option value="{{auth()->user()->profile->zone}}">{{auth()->user()->profile->zone}}</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group mb-2">
-                            <label for="lga" class="form-label">LGA</label>
-                            <input type="text" class="form-control" id="lga" value="{{auth()->user()->profile->lga}}" name="lga" required>
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label">State</label>
+                                <select name="state" class="form-control" id="state">
+                                    <option value="{{auth()->user()->profile->state}}">{{auth()->user()->profile->state}}</option>
+                                </select>
+                            </div>
                         </div>
 
-                        <div class="form-group mb-2">
-                            <label for="ward" class="form-label">Ward</label>
-                            <input type="text" class="form-control" value="{{auth()->user()->profile->ward}}" id="ward" name="ward" required>
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label for="zone" class="form-label">Geo Political Zone</label>
+                                <select name="zone" class="form-control" id="zone">
+                                    <option value="{{auth()->user()->profile->zone}}">{{auth()->user()->profile->zone}}</option>
+                                </select>
+                            </div>
                         </div>
-                        <div class="form-group mb-2">
-                            <label>Position</label>
-                            <select name="position" class="form-control" required="required">
-                                <option value="member">Member</option>
-                            </select>
+
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label for="lga" class="form-label">LGA</label>
+                                <input type="text" class="form-control" id="lga" value="{{auth()->user()->profile->lga}}" name="lga" required>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <button type="submit" class="btn btn-primary">Save</button>
+
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label for="ward" class="form-label">Ward</label>
+                                <input type="text" class="form-control" value="{{auth()->user()->profile->ward}}" id="ward" name="ward" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label>Position</label>
+                                <select name="position" class="form-control" required="required">
+                                    <option value="member">Member</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <button type="submit" class="btn btn-primary">Save</button>
+                            </div>
                         </div>
                     </form>
                 </div>
