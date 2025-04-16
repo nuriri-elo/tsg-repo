@@ -149,7 +149,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="voter_card" class="form-label">Upload Voter's Card</label>
+                            <label for="voter_card" class="form-label">Upload Voter's Card (Image only)</label>
                             <input type="file" class="form-control" id="voter_card" name="voter_card" required>
                         </div>
 

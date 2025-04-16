@@ -111,7 +111,7 @@ Route::group(['middleware' => 'auth'], function () {
     Route::controller(TeamController::class)->group(function () {
         Route::get('/dashboard/teams', 'index')->name('admin.teams');
         Route::post('/dashboard/add-team', 'store')->name('admin.addTeam');
-        Route::get('/dashboard/get-team/{team_id}', 'edit')->name('admin.editTeam');
+        Route::get('/dashboard/get-team/{team_id}', 'show')->name('admin.editTeam');
         Route::post('/dashboard/update-team', 'update')->name('admin.updateTeam');
     });
     Route::controller(ImageController::class)->group(function () {
