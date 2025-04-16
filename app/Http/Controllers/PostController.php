@@ -296,11 +296,13 @@ class PostController extends Controller
     {
         $categories = Category::where('title', '!=', 'News')->get();
         // Fetch latest posts
-        $latest = Post::orderBy('id', 'desc')->limit(12)->get();
+        $event_category = Category::where('link', 'events')->first();
+
+        $latest = Post::where('category_id', '!=', $event_category->id)->orderBy('id', 'desc')->limit(12)->get();
 
         $popular = Post::orderBy('views', 'desc')->limit(12)->get();
 
-        $posts = Post::latest()->paginate(30);
+        $posts = Post::where('category_id', '!=', $event_category->id)->latest()->paginate(30);
 
         $pages = $this->pages();
 
