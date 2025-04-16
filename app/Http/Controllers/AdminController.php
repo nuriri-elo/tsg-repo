@@ -77,7 +77,7 @@ class AdminController extends Controller
     public function approveMember(Request $request)
     {
         $user = User::findOrFail($request->id);
-        $user->isBlocked = false;
+        $user->isBlocked = '0';
         $user->save();
 
         $message = '<p>Hello! We are pleased to inform you that your profile has been verified. You will now be able to access the members dashboard on your next login.<br>
@@ -99,10 +99,10 @@ class AdminController extends Controller
     public function disapproveMember(Request $request)
     {
         $user = User::findOrFail($request->id);
-        $user->isBlocked = true;
+        $user->isBlocked = '1';
         $user->save();
 
-        $message = '<p>We regret to inform you that your profile has been disapproved. You can contact us if you think this is an error.<br>';
+        $message = '<p>We regret to inform you that your account has been disapproved. You can contact us if you think this is an error.<br>';
 
         try{
             Mail::to($user->email)->send(new Notification($user, $message));
@@ -122,11 +122,22 @@ class AdminController extends Controller
         $output = "";
         if($member)
         {
+            $status = $member->isBlocked;
+            if($status < 1){
+                $stmt = "Approved";
+            }else{
+                $stmt = "Disapproved";
+            }
             $output .= '<div class="card m-auto">
                 <div class="card-header">
                     <h5 class="text-center">'.$member->name.'\'s Profile</h5>
                 </div>
                 <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12 text-center">
+                            <h5>Account Status: '.$stmt.'</h5>
+                        </div>
+                    </div>
                     <table class="table table-sm borderless">
                         <tr>
                             <th>Email:</th>
@@ -169,11 +180,22 @@ class AdminController extends Controller
         $output = "";
         if($member)
         {
+            $status = $member->isBlocked;
+            if($status < 1){
+                $stmt = "Approved";
+            }else{
+                $stmt = "Disapproved";
+            }
             $output .= '<div class="card m-auto">
                 <div class="card-header">
                     <h5 class="text-center">'.$member->name.'\'s Profile</h5>
                 </div>
                 <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12 text-center">
+                            <h5>Account Status: '.$stmt.'</h5>
+                        </div>
+                    </div>
                     <table class="table table-sm borderless">
                         <tr>
                             <th>Email:</th>

@@ -127,7 +127,7 @@
             }
         }
 
-        function approve(id)
+        function unblock(id)
         {
             var url = '/dashboard/approve-member/' + id;
             if(confirm("Are you sure you want to approve this account?")){
@@ -142,7 +142,7 @@
             }
         }
 
-        function disapprove(id)
+        function block(id)
         {
             var url = '/dashboard/disapprove-member/' + id;
             if(confirm("Are you sure you want to disapprove this account?")){
