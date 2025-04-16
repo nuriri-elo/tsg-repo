@@ -31,7 +31,7 @@
                 <div class="col-lg-12 col-xl-4">
                     <div class="card m-b-30 border-info">
                         <div class="card-header">
-                            <h5 class="card-title mb-0">Groups</h5>
+                            <h5 class="card-title mb-0">Leaders</h5>
                         </div>
                         <div class="card-body pb-0">
                             <div class="row align-items-center">

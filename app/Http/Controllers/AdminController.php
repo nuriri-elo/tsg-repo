@@ -159,10 +159,10 @@ class AdminController extends Controller
                     </table>
                     <div class="row d-flex">';
                         $output .= '<div class="col">
-                            <button class="btn btn-warning" onclick="block('.$member->id.')">Block</button>
+                            <button class="btn btn-warning" onclick="block('.$member->id.')">Deactivate</button>
                         </div>
                         <div class="col">
-                            <button class="btn btn-danger" onclick="unblock('.$member->id.')">Unblock</button>
+                            <button class="btn btn-danger" onclick="unblock('.$member->id.')">Activate</button>
                         </div>
                     </div>
                 </div>
@@ -237,10 +237,10 @@ class AdminController extends Controller
                     </table>
                     <div class="row d-flex">';
                         $output .= '<div class="col">
-                            <button class="btn btn-warning" onclick="block('.$member->id.')">Block</button>
+                            <button class="btn btn-warning" onclick="block('.$member->id.')">Deactivate</button>
                         </div>
                         <div class="col">
-                            <button class="btn btn-danger" onclick="unblock('.$member->id.')">Unblock</button>
+                            <button class="btn btn-danger" onclick="unblock('.$member->id.')">Activate</button>
                         </div>
                     </div>
                 </div>
