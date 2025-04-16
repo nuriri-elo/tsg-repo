@@ -230,8 +230,10 @@ class PostController extends Controller
 
         $latest = Post::latest()->limit(12)->get();
 
-        $previousPost = Post::where('id', '<', $post->id)->orderBy('id', 'desc')->first();
-        $nextPost = Post::where('id', '>', $post->id)->orderBy('id')->first();
+        $event_category = Category::where('link', 'events')->first();
+
+        $previousPost = Post::where('id', '<', $post->id)->where('category_id', '!=', $event_category->id)->orderBy('id', 'desc')->first();
+        $nextPost = Post::where('id', '>', $post->id)->where('category_id', '!=', $event_category->id)->orderBy('id')->first();
 
         $details = Setting::first();
 
@@ -275,12 +277,13 @@ class PostController extends Controller
     public function blog(Request $request)
     {
         $categories = Category::all();
+        $event_category = Category::where('link', 'events')->first();
         // Fetch latest posts
-        $latest = Post::orderBy('id', 'desc')->limit(12)->get();
+        $latest = Post::orderBy('id', 'desc')->where('category_id', '!=', $event_category->id)->limit(12)->get();
 
-        $popular = Post::orderBy('views', 'desc')->limit(12)->get();
+        $popular = Post::orderBy('views', 'desc')->where('category_id', '!=', $event_category->id)->limit(12)->get();
 
-        $posts = Post::latest()->paginate(30);
+        $posts = Post::where('category_id', '!=', $event_category->id)->latest()->paginate(30);
 
         $pages = $this->pages();
 

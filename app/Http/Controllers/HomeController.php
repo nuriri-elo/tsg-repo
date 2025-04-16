@@ -55,9 +55,9 @@ class HomeController extends Controller
         $pages = $this->pages();
         $about = Page::where('title','About Us')->first();
 
-        $latestPosts = Post::latest()->limit(12)->get();
-
         $event_category = Category::where('link', 'events')->first();
+
+        $latestPosts = Post::where('category_id', '!=', $event_category->id)->latest()->limit(12)->get();
 
         if($event_category){
 

@@ -102,19 +102,23 @@
                 <div class="modal-body">
                     <form method="post" action="{{route('admin.addTeam')}}">
                         @csrf
-                        <div class="mb-3">
-                            <label for="org-name" class="form-label">Name of Organization</label>
-                            <input type="text" class="form-control" id="org-name" name="orgName" required>
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label for="org-name" class="form-label">Name of Organization</label>
+                                <input type="text" class="form-control" value="{{auth()->user()->profile->organization}}" id="org-name" name="orgName" required>
+                            </div>
                         </div>
-
-                        <div class="mb-3">
-                            <label for="org-hqtr" class="form-label">Organization HDQTR</label>
-                            <input type="text" class="form-control" id="org-hqtr" name="orgHeadquarter" required>
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label for="org-hqtr" class="form-label">Organization HDQTR</label>
+                                <input type="text" class="form-control" value="{{auth()->user()->profile->headquarter}}" id="org-hqtr" name="orgHeadquarter" required>
+                            </div>
                         </div>
-
-                        <div class="mb-3">
-                            <label for="org-address" class="form-label">Address of Organization</label>
-                            <input type="text" class="form-control" id="org-address" name="orgAddress" required>
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label for="org-address" class="form-label">Address of Organization</label>
+                                <input type="text" class="form-control" value="{{auth()->user()->profile->org_address}}" id="org-address" name="orgAddress" required>
+                            </div>
                         </div>
                         <div class="form-group mb-2">
                             <label>Name</label>
