@@ -84,6 +84,10 @@
                                 <label>Ward:</label>
                                 <input type="text" name="ward" value="{{$profile->ward}}" class="form-control">
                             </div>
+
+                            <div class="form-group mb-2">
+                                <button class="btn btn-primary" type="submit">Make Changes</button>
+                            </div>
                         </div>
                     </div>
                 </div>
