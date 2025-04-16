@@ -40,6 +40,8 @@
                                 <tr>
                                     <th data-breakpoints="xs">#</th>
                                     <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Email</th>
                                     <th>Position</th>
                                     <th data-breakpoints="xs sm">Added On</th>
                                     <th data-breakpoints="xs sm md">Last Updated</th>
@@ -52,11 +54,13 @@
                                         <tr>
                                             <td>{{($key + 1)}}</td>
                                             <td>{{$team['name']}}</td>
+                                            <td>{{$team['phone']}}</td>
+                                            <td>{{$team['email']}}</td>
                                             <td>{{$team['position']}}</td>
                                             <td>{{$team['created_at']}}</td>
                                             <td>{{$team['updated_at']}}</td>
                                             <td><div class="btn-group" role="group" aria-label="action buttons">
-                                                <button type="button" class="btn btn-success" data-toggle="modal" data-target=".edit-team-modal" onclick="editTeam({{$team['id']}})"><i class="fa fa-pencil"></i></button>
+                                                <a href="{{route('admin.editTeam', ['team_id'=>$team->id])}}"><button type="button" class="btn btn-success"><i class="fa fa-pencil"></i></button></a>
                                                 <button type="button" class="btn btn-danger"  onclick="deleteTeam({{$team['id']}})"><i class="fa fa-trash"></i></button>
                                               </div>
                                             </td>
@@ -68,6 +72,8 @@
                                     <tr>
                                         <th data-breakpoints="xs">#</th>
                                         <th>Name</th>
+                                        <th>Phone</th>
+                                        <th>Email</th>
                                         <th>Position</th>
                                         <th data-breakpoints="xs sm">Added On</th>
                                         <th data-breakpoints="xs sm md">Last Updated</th>
@@ -96,25 +102,64 @@
                 <div class="modal-body">
                     <form method="post" action="{{route('admin.addTeam')}}">
                         @csrf
+                        <div class="mb-3">
+                            <label for="org-name" class="form-label">Name of Organization</label>
+                            <input type="text" class="form-control" id="org-name" name="orgName" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="org-hqtr" class="form-label">Organization HDQTR</label>
+                            <input type="text" class="form-control" id="org-hqtr" name="orgHeadquarter" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="org-address" class="form-label">Address of Organization</label>
+                            <input type="text" class="form-control" id="org-address" name="orgAddress" required>
+                        </div>
                         <div class="form-group mb-2">
                             <label>Name</label>
                             <input type="text" name="name" class="form-control" required="required">
                         </div>
                         <div class="form-group mb-2">
+                            <label>Phone</label>
+                            <input type="tel" name="tel" class="form-control" required="required">
+                        </div>
+                        <div class="form-group mb-2">
+                            <label>Email</label>
+                            <input type="email" name="email" class="form-control" required="required">
+                        </div>
+                        <div class="mb-3">
+                            <label for="voter_card" class="form-label">Voter's Card(Image only)</label>
+                            <input type="file" class="form-control" id="voter_card" name="voter_card" required>
+                        </div>
+                        <div class="form-group mb-2">
+                            <label class="form-label">State</label>
+                            <select name="state" class="form-control" id="state">
+                                <option value="{{auth()->user()->profile->state}}">{{auth()->user()->profile->state}}</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group mb-2">
+                            <label for="zone" class="form-label">Geo Political Zone</label>
+                            <select name="zone" class="form-control" id="zone">
+                                <option value="{{auth()->user()->profile->zone}}">{{auth()->user()->profile->zone}}</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group mb-2">
+                            <label for="lga" class="form-label">LGA</label>
+                            <input type="text" class="form-control" id="lga" value="{{auth()->user()->profile->lga}}" name="lga" required>
+                        </div>
+
+                        <div class="form-group mb-2">
+                            <label for="ward" class="form-label">Ward</label>
+                            <input type="text" class="form-control" value="{{auth()->user()->profile->ward}}" id="ward" name="ward" required>
+                        </div>
+                        <div class="form-group mb-2">
                             <label>Position</label>
-                            <textarea name="position" class="form-control" required="required"></textarea>
-                        </div>
-                        <div class="form-group mb-2">
-                            <label>X Link (optional)</label>
-                            <input type="text" name="x" class="form-control">
-                        </div>
-                        <div class="form-group mb-2">
-                            <label>FB Link (optional)</label>
-                            <input type="text" name="fb" class="form-control">
-                        </div>
-                        <div class="form-group mb-2">
-                            <label>IG Link (optional)</label>
-                            <input type="text" name="ig" class="form-control">
+                            <select name="position" class="form-control" required="required">
+                                <option value="member">Member</option>
+                            </select>
                         </div>
                         <div class="form-group">
                             <button type="submit" class="btn btn-primary">Save</button>
@@ -125,64 +170,7 @@
         </div>
     </div>
 
-    <div class="modal fade edit-team-modal" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="editModalTitle">Edit Team</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form method="post" id="edit-team-form" action="{{route('admin.updateTeam')}}" enctype="multipart/form-data">
-                        @csrf
-                        <div class="form-group mb-2">
-                            <label>Name</label>
-                            <input type="text" name="name" id="team-name" class="form-control" required="required">
-                        </div>
-                        <input type="hidden" name="id" id="team-id">
-                        <div class="form-group mb-2">
-                            <label>Position</label>
-                            <input type="text" name="position" id="team-position" class="form-control" required="required">
-                        </div>
-                        <div class="form-group mb-2">
-                            <label>X Link (optional)</label>
-                            <input type="text" name="x" id="team-x" class="form-control">
-                        </div>
-                        <div class="form-group mb-2">
-                            <label>FB Link (optional)</label>
-                            <input type="text" name="fb" id="team-fb" class="form-control">
-                        </div>
-                        <div class="form-group mb-2">
-                            <label>IG Link (optional)</label>
-                            <input type="text" name="ig" id="team-ig" class="form-control">
-                        </div>
-                        <div class="form-group">
-                            <button type="submit" class="btn btn-primary">Save Changes</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <script>
-        function editTeam(id){
-            var url = '/dashboard/get-team/' + id;
-            $.get(url, function(response, status){
-                if(response.status == 'success'){
-                    $("#team-name").val(response.data.name);
-                    $("#team-position").val(response.data.position);
-                    $("#team-id").val(response.data.id);
-                    $("#team-x").val(response.data.x);
-                    $("#team-fb").val(response.data.fb);
-                    $("#team-ig").val(response.data.ig);
-                }else{
-                    Swal.fire("error", "Something went wrong.");
-                }
-            });
-        }
         function deleteTeam(id){
             Swal.fire({
                 title: "Do you want to delete this item?",

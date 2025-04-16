@@ -94,7 +94,7 @@
                             </a>
                         </li>
 
-                        @if(auth()->user()->role != 'member')
+                        @if(auth()->user()->role != 'member' && auth()->user()->role != 'leader')
                         <li>
                             <a href="{{route('admin.users')}}">
                                 <i class="ri-user-6-fill"></i><span>Admins</span>
@@ -115,13 +115,15 @@
 
                         @endif
 
-                        @if(auth()->user()->role != 'member')
-                        {{-- <li>
+
+
+                        @if(auth()->user()->role == 'leader')
+                        <li>
                             <a href="{{route('admin.teams')}}">
                                 <i class="ri-team-fill"></i>
-                                <span>Team</span>
+                                <span>My Team</span>
                             </a>
-                        </li> --}}
+                        </li>
                         @endif
 
                         <li>
