@@ -181,6 +181,10 @@
                                 <label>Position</label>
                                 <select name="position" class="form-control" required="required">
                                     <option value="member">Member</option>
+                                    <option value="secretary">SECRETARY</option>
+                                    <option value="zonal exco">ZONAL EXCO</option>
+                                    <option value="state exco">STATE EXCO</option>
+                                    <option value="lga exco">LGA EXCO</option>
                                 </select>
                             </div>
                         </div>
