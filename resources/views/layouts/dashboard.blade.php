@@ -169,11 +169,11 @@
                             </a>
                         </li>
 
-                        <li>
+                        {{-- <li>
                             <a href="{{route('admin.faqs')}}">
                                 <i class="la la-files-o"></i><span>FAQs</span>
                             </a>
-                        </li>
+                        </li> --}}
 
                         <li>
                             <a href="{{route('admin.settings')}}">
