@@ -19,6 +19,15 @@
         </div>
 
         <div class="section container py-5">
+
+        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+            <a href="#" class="text-decoration-none">
+                <div class="card shadow-sm text-center p-3">
+                <h5 class="card-title">National Exco</h5>
+             </div>
+            </a>
+        </div>
+
             <div class="row">
                 @foreach ($states as $state)
                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3 mt-2">

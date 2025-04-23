@@ -124,32 +124,32 @@
                         @endif
 
                         <div class="mb-3">
-                            <label for="lga" class="form-label">LGA</label>
+                            <label for="lga" class="form-label">LGA of Origin</label>
                             <input type="text" class="form-control" id="lga" name="lga" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="ward" class="form-label">Ward</label>
+                            <label for="ward" class="form-label">Ward of Leader</label>
                             <input type="text" class="form-control" id="ward" name="ward" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="tel" class="form-label">Phone Number</label>
+                            <label for="tel" class="form-label">Phone Number of Leader</label>
                             <input type="tel" class="form-control" id="tel" name="tel" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="location" class="form-label">Current Location</label>
+                            <label for="location" class="form-label">Current Location of leader</label>
                             <input type="text" class="form-control" id="location" name="location" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
+                            <label for="email" class="form-label">Email of leader</label>
                             <input type="email" class="form-control" id="email" name="email">
                         </div>
 
                         <div class="mb-3">
-                            <label for="voter_card" class="form-label">Upload Voter's Card (Image only)</label>
+                            <label for="voter_card" class="form-label">Enter Voter's card Number</label>
                             <input type="file" class="form-control" id="voter_card" name="voter_card" required>
                         </div>
 

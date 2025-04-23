@@ -19,7 +19,16 @@
         </div>
 
 <div class="container py-5">
+
     <h2 class="text-center mb-4">Select Your Region</h2>
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+            <a href="#" class="text-decoration-none">
+                <div class="card shadow-sm text-center p-3">
+                <h5 class="card-title">Regional Exco</h5>
+             </div>
+            </a>
+        </div>
+
     <div class="row">
         @foreach ($regions as $state)
         <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
