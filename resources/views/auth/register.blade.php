@@ -147,12 +147,12 @@
 
                         <div class="col-md-12">
                             <div class="mb-3">
-                                <label for="voter_card" class="form-label">Upload Voter's Card</label>
-                                <input type="file" class="form-control" id="voter_card" name="voter_card" required>
+                                <label for="voter_card" class="form-label">Voter's Card ID</label>
+                                <input type="text" class="form-control" id="voter_card" name="voter_card" required>
                             </div>
                         </div>
 
-                        <div class="col-md-6">
+                        {{-- <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="location" class="form-label">Password</label>
                                 <input type="password" class="form-control" id="password" name="password" required>
@@ -164,7 +164,7 @@
                                 <label for="location" class="form-label">Confirm Password</label>
                                 <input type="password" class="form-control" id="cpassword" name="password_confirmation" required>
                             </div>
-                        </div>
+                        </div> --}}
                     </div>
 
                     <div class="row">
@@ -188,17 +188,6 @@
 @endsection
 @push('scripts')
     <script>
-        function toggleAccountType(val) {
-            if (val == 'developer') {
-                document.getElementById('developer').style.display = "block";
-                document.getElementById('realtor').style.display = "none";
-            } else if (val == 'realtor') {
-                document.getElementById('realtor').style.display = "block";
-                document.getElementById('developer').style.display = "none";
-            } else {
-                document.getElementById('realtor').style.display = "none";
-                document.getElementById('developer').style.display = "none";
-            }
-        }
+
     </script>
 @endpush
