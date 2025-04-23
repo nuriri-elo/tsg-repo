@@ -140,8 +140,8 @@
                         </div>
                         <div class="col-md-12">
                             <div class="mb-3">
-                                <label for="voter_card" class="form-label">Voter's Card(Image only)</label>
-                                <input type="file" class="form-control" id="voter_card" name="voter_card" required>
+                                <label for="voter_card" class="form-label">Voter's Card ID</label>
+                                <input type="text" class="form-control" id="voter_card" name="voter_card" required>
                             </div>
                         </div>
                         <div class="col-md-12">

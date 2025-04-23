@@ -43,7 +43,7 @@ class TeamController extends Controller
                 'email' => 'required|email|unique:users,email',
                 'tel' => 'required|string|unique:users,phone',
                 'name' => 'required|min:3|max:50',
-                'voter_card' => 'required|image|max:2048',
+                'voter_card' => 'required|string',
             ]);
 
             $password = ucfirst(strtoupper(uniqid()));
@@ -59,13 +59,13 @@ class TeamController extends Controller
             $user->isBlocked = true;
 
             // Upload voter's card
-            $image = $request->file('voter_card');
-            $imageName = uniqid() . '.' . $image->extension();
+            // $image = $request->file('voter_card');
+            // $imageName = uniqid() . '.' . $image->extension();
 
             // Store the image in public storage
-            if (!$image->storeAs('members_ids', $imageName, 'public')) {
-                return back()->with('error', 'Image upload failed. Please try again.');
-            }
+            // if (!$image->storeAs('members_ids', $imageName, 'public')) {
+            //     return back()->with('error', 'Image upload failed. Please try again.');
+            // }
 
             if (!$user->save()) {
                 return back()->with('error', 'Registration failed. Please try again.');
@@ -77,7 +77,7 @@ class TeamController extends Controller
             $profile->state = $request->state;
             $profile->lga = $request->lga;
             $profile->ward = $request->ward;
-            $profile->vid = $imageName;
+            $profile->vid = $request->voter_card;
             $profile->zone = $request->zone;
 
             $profile->organization = $request->orgName;
