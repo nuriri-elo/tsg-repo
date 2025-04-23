@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'Welcome to C-LuxHomes!')
+@section('title', 'Register | ' . $_ENV['APP_NAME'])
 
 @section('content')
 
