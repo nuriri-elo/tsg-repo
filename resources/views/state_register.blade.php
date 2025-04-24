@@ -129,6 +129,11 @@
                         </div>
 
                         <div class="mb-3">
+                            <label for="st" class="form-label">State of Origin</label>
+                            <input type="text" class="form-control" id="st" name="st" required>
+                        </div>
+
+                        <div class="mb-3">
                             <label for="ward" class="form-label">Ward of Leader</label>
                             <input type="text" class="form-control" id="ward" name="ward" required>
                         </div>
