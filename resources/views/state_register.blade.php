@@ -97,13 +97,7 @@
 
                         <div class="mb-3">
                             <label for="position" class="form-label">Designation of Leader</label>
-                            <select name="position" class="form-select" id="position">
-                                <option value=""></option>
-                                <option value="Chairman">Chairman</option>
-                                <option value="National Coordinator">National Coordinator</option>
-                                <option value="Director General">Director General</option>
-                                <option value="Others">Others</option>
-                            </select>
+                            <input type="text" name="position" class="form-control" id="position" required>
                         </div>
 
                         @if($request->input('type') == 'zone')
@@ -154,8 +148,8 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="voter_card" class="form-label">Enter Voter's card Number</label>
-                            <input type="file" class="form-control" id="voter_card" name="voter_card" required>
+                            <label for="voter_card" class="form-label">Voter's Card ID</label>
+                            <input type="text" class="form-control" id="voter_card" name="voter_card" required>
                         </div>
 
                         <div class="mb-3">
