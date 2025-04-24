@@ -148,9 +148,16 @@ class AdminController extends Controller
                             <td>'.$member->phone.'</td>
                         </tr>
                         <tr>
+                            <th>State:</th>
+                            <td>'.$member->profile->state.'</td>
+                        </tr>
                         <tr>
                             <th>Role:</th>
                             <td>'.ucfirst($member->role).'</td>
+                        </tr>
+                        <tr>
+                            <th>Position:</th>
+                            <td>'.ucfirst($member->profile->position).'</td>
                         </tr>
                         <tr>
                             <th>Date Joined:</th>
@@ -211,6 +218,10 @@ class AdminController extends Controller
                             <td>'.ucfirst($member->role).'</td>
                         </tr>
                         <tr>
+                            <th>Position:</th>
+                            <td>'.ucfirst($member->profile->position).'</td>
+                        </tr>
+                        <tr>
                             <th>Date Joined:</th>
                             <td>'.$member->created_at.'</td>
                         </tr>
@@ -223,6 +234,10 @@ class AdminController extends Controller
                             <td>'.$member->profile->state.'</td>
                         </tr>
                         <tr>
+                            <th>State of Origin:</th>
+                            <td>'.$member->profile->state_origin.'</td>
+                        </tr>
+                        <tr>
                             <th>LGA:</th>
                             <td>'.$member->profile->lga.'</td>
                         </tr>
@@ -231,8 +246,8 @@ class AdminController extends Controller
                             <td>'.$member->profile->ward.'</td>
                         </tr>
                         <tr>
-                            <th>Voter\'s Card:</th>
-                            <td><a href="'.asset('storage/members_ids/'.$member->profile->vid).'" target="_blank" class="img-fluid">View Uploaded ID</a></td>
+                            <th>Voter\'s Card ID:</th>
+                            <td>'.$member->profile->vid.'</td>
                         </tr>
                     </table>
                     <div class="row d-flex">';
