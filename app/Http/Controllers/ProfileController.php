@@ -60,14 +60,14 @@ class ProfileController extends Controller
         try {
             // Validate incoming request data
             $validatedData = $request->validate([
-                'tel' => 'required|string|unique:users,phone,' . $request->user_id,
+                'phone' => 'required|string|unique:users,phone,' . $request->user_id,
                 'name' => 'required|min:3|max:50',
-                'voter_card' => 'nullable|image|max:2048',
+                'voter_card' => 'nullable|string',
             ]);
 
             // Get the user
             $user = User::findOrFail($request->user_id);
-            $user->phone = $validatedData['tel'];
+            $user->phone = $validatedData['phone'];
             $user->name = $validatedData['name'];
             $user->save();
 
@@ -75,15 +75,15 @@ class ProfileController extends Controller
             $imageName = null;
 
             // Handle optional voter card upload
-            if ($request->hasFile('voter_card')) {
-                $image = $request->file('voter_card');
-                $imageName = uniqid() . '.' . $image->extension();
+            // if ($request->hasFile('voter_card')) {
+            //     $image = $request->file('voter_card');
+            //     $imageName = uniqid() . '.' . $image->extension();
 
-                // Store the image
-                if (!$image->storeAs('members_ids', $imageName, 'public')) {
-                    return back()->with('error', 'Image upload failed. Please try again.');
-                }
-            }
+            //     // Store the image
+            //     if (!$image->storeAs('members_ids', $imageName, 'public')) {
+            //         return back()->with('error', 'Image upload failed. Please try again.');
+            //     }
+            // }
 
             // Get or create the profile
             $profile = Profile::firstOrNew(['user_id' => $user->id]);
@@ -93,13 +93,11 @@ class ProfileController extends Controller
             $profile->ward = $request->ward;
             $profile->zone = $request->zone;
 
-            if ($imageName) {
-                $profile->vid = $imageName;
-            }
+            $profile->vid = $request->voter_card;
 
-            $profile->organization = $request->orgName;
-            $profile->headquarter = $request->orgHeadquarter;
-            $profile->org_address = $request->orgAddress;
+            // $profile->organization = $request->orgName;
+            // $profile->headquarter = $request->orgHeadquarter;
+            // $profile->org_address = $request->orgAddress;
 
             $profile->save();
 

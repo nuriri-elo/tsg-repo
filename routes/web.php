@@ -15,10 +15,8 @@ use App\Http\Controllers\SliderController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\FaqController;
-use App\Http\Controllers\HousingOptionController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TeamController;
-use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\StateController;
 
 
