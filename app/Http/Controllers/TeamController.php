@@ -83,6 +83,7 @@ class TeamController extends Controller
             $profile->organization = $request->orgName;
             $profile->headquarter = $request->orgHeadquarter;
             $profile->org_address = $request->orgAddress;
+            $profile->position = $request->position;
 
             $profile->save();
 
