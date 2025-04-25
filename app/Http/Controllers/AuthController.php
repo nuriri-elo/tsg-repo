@@ -22,62 +22,66 @@ class AuthController extends Controller
 
     public function handleRegistration(Request $request)
     {
-        // Validate the incoming request data
-        $validatedData = $request->validate([
-            'email' => 'required|email|unique:users,email',
-            'tel' => 'required|string|unique:users,phone',
-            // 'password' => 'required|min:8|confirmed',
-            'name' => 'required|min:3|max:50',
-            'voter_card' => 'required|string',
-        ]);
+        try{
+            // Validate the incoming request data
+            $validatedData = $request->validate([
+                'email' => 'required|email|unique:users,email',
+                'tel' => 'required|string|unique:users,phone',
+                // 'password' => 'required|min:8|confirmed',
+                'name' => 'required|min:3|max:50',
+                'voter_card' => 'required|string',
+            ]);
 
-        $user = new User();
-        $user->email = $validatedData['email'];
-        $user->phone = $validatedData['tel'];
-        $user->password = Hash::make('password');
-        $user->name = $validatedData['name'];
-        if($request->reg_type == 'leader')
-        {
-            $user->role = 'leader';
-        }else{
-            $user->role = 'member';
+            $user = new User();
+            $user->email = $validatedData['email'];
+            $user->phone = $validatedData['tel'];
+            $user->password = Hash::make('password');
+            $user->name = $validatedData['name'];
+            if($request->reg_type == 'leader')
+            {
+                $user->role = 'leader';
+            }else{
+                $user->role = 'member';
+            }
+            $user->isBlocked = true;
+
+            // Upload voter's card
+            // $image = $request->file('voter_card');
+            // $imageName = uniqid() . '.' . $image->extension();
+
+            // Store the image in public storage
+            // if (!$image->storeAs('members_ids', $imageName, 'public')) {
+            //     return back()->with('error', 'Image upload failed. Please try again.');
+            // }
+
+            if (!$user->save()) {
+                return back()->with('error', 'Registration failed. Please try again.');
+            }
+
+            // Create profile after user is saved
+            $profile = new Profile();
+            $profile->user_id = $user->id;
+            $profile->state = $request->state;
+            // $profile->state_origin = $request->state_origin;
+            $profile->lga = $request->lga;
+            $profile->ward = $request->ward;
+            $profile->vid = $request->voter_card;
+            $profile->zone = $request->zone;
+            $profile->position = $request->position;
+
+            if($request->reg_type == 'leader')
+            {
+                $profile->organization = $request->orgName;
+                $profile->headquarter = $request->orgHeadquarter;
+                $profile->org_address = $request->orgAddress;
+            }
+
+            $profile->save();
+
+            return back()->with('success', 'Registration successful!');
+        }catch(Exception $e){
+            return back()->with('error', 'Registration failed! Error: '.$e->getMessage());
         }
-        $user->isBlocked = true;
-
-        // Upload voter's card
-        // $image = $request->file('voter_card');
-        // $imageName = uniqid() . '.' . $image->extension();
-
-        // Store the image in public storage
-        // if (!$image->storeAs('members_ids', $imageName, 'public')) {
-        //     return back()->with('error', 'Image upload failed. Please try again.');
-        // }
-
-        if (!$user->save()) {
-            return back()->with('error', 'Registration failed. Please try again.');
-        }
-
-        // Create profile after user is saved
-        $profile = new Profile();
-        $profile->user_id = $user->id;
-        $profile->state = $request->state;
-        // $profile->state_origin = $request->state_origin;
-        $profile->lga = $request->lga;
-        $profile->ward = $request->ward;
-        $profile->vid = $request->voter_card;
-        $profile->zone = $request->zone;
-        $profile->position = $request->position;
-
-        if($request->reg_type == 'leader')
-        {
-            $profile->organization = $request->orgName;
-            $profile->headquarter = $request->orgHeadquarter;
-            $profile->org_address = $request->orgAddress;
-        }
-
-        $profile->save();
-
-        return back()->with('success', 'Registration successful!');
     }
 
     public function addAdmin(Request $request)

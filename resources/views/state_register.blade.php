@@ -32,7 +32,7 @@
                         <input name="state" value="{{ $state }}" type="hidden">
                         @else
                         <div class="mb-3">
-                            <label class="form-label">State of origin</label>
+                            <label class="form-label">State</label>
                             <select name="state" class="form-select" id="state">
                                 <option value="">Select State</option>
                                 <option value="Abia">Abia</option>
