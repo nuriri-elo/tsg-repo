@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
-use App\Models\Transaction;
 use App\Models\Setting;
 use App\Mail\Notification;
 use Illuminate\Support\Facades\Mail;
@@ -234,10 +233,6 @@ class AdminController extends Controller
                             <td>'.$member->profile->state.'</td>
                         </tr>
                         <tr>
-                            <th>State of Origin:</th>
-                            <td>'.$member->profile->state_origin.'</td>
-                        </tr>
-                        <tr>
                             <th>LGA:</th>
                             <td>'.$member->profile->lga.'</td>
                         </tr>
@@ -278,7 +273,7 @@ class AdminController extends Controller
         <p><b>Click here to login:</b> <a href="'.$_ENV['APP_URL'].'/login">Login</a></p>';
 
         try{
-            Mail::to($user->email)->send(new Notification($user, $message));
+            Mail::to($user->email)->send(new Notification($message));
             $response['status'] = 'success';
             $response['message'] = 'Successful!';
         }catch(\Exception $e){

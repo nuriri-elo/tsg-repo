@@ -61,7 +61,7 @@ class AuthController extends Controller
         $profile = new Profile();
         $profile->user_id = $user->id;
         $profile->state = $request->state;
-        $profile->state_origin = $request->state_origin;
+        // $profile->state_origin = $request->state_origin;
         $profile->lga = $request->lga;
         $profile->ward = $request->ward;
         $profile->vid = $request->voter_card;
