@@ -17,7 +17,6 @@ class Profile extends Model
         'organization',
         'headquarter',
         'org_address',
-        'state_origin',
         'position'
     ];
 
