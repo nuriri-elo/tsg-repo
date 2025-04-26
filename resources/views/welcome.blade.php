@@ -103,6 +103,7 @@
             <!-- Section Title -->
             <div class="container section-title" data-aos="fade-up">
                 <h2>Press Release</h2>
+                <p>TSG Blog</p>
             </div><!-- End Section Title -->
 
             <div class="container">

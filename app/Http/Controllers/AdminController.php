@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
-use App\Models\Transaction;
 use App\Models\Setting;
 use App\Mail\Notification;
 use Illuminate\Support\Facades\Mail;
@@ -148,9 +147,16 @@ class AdminController extends Controller
                             <td>'.$member->phone.'</td>
                         </tr>
                         <tr>
+                            <th>State:</th>
+                            <td>'.$member->profile->state.'</td>
+                        </tr>
                         <tr>
                             <th>Role:</th>
                             <td>'.ucfirst($member->role).'</td>
+                        </tr>
+                        <tr>
+                            <th>Position:</th>
+                            <td>'.ucfirst($member->profile->position).'</td>
                         </tr>
                         <tr>
                             <th>Date Joined:</th>
@@ -211,6 +217,10 @@ class AdminController extends Controller
                             <td>'.ucfirst($member->role).'</td>
                         </tr>
                         <tr>
+                            <th>Position:</th>
+                            <td>'.ucfirst($member->profile->position).'</td>
+                        </tr>
+                        <tr>
                             <th>Date Joined:</th>
                             <td>'.$member->created_at.'</td>
                         </tr>
@@ -231,8 +241,8 @@ class AdminController extends Controller
                             <td>'.$member->profile->ward.'</td>
                         </tr>
                         <tr>
-                            <th>Voter\'s Card:</th>
-                            <td><a href="'.asset('storage/members_ids/'.$member->profile->vid).'" target="_blank" class="img-fluid">View Uploaded ID</a></td>
+                            <th>Voter\'s Card ID:</th>
+                            <td>'.$member->profile->vid.'</td>
                         </tr>
                     </table>
                     <div class="row d-flex">';
@@ -263,7 +273,7 @@ class AdminController extends Controller
         <p><b>Click here to login:</b> <a href="'.$_ENV['APP_URL'].'/login">Login</a></p>';
 
         try{
-            Mail::to($user->email)->send(new Notification($user, $message));
+            Mail::to($user->email)->send(new Notification($message));
             $response['status'] = 'success';
             $response['message'] = 'Successful!';
         }catch(\Exception $e){

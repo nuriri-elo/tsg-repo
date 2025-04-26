@@ -62,6 +62,7 @@ class HomeController extends Controller
             $latestPosts = Post::where('category_id', '!=', $event_category->id)->latest()->limit(12)->get();
 
             $events = Post::where('category_id', $event_category->id)->latest()->limit(12)->get();
+            $latestPosts = Post::where('category_id', '!=', $event_category->id)->latest()->limit(12)->get();
 
         }else{
             $events = null;

@@ -1,6 +1,6 @@
 @extends('layouts.landing')
 
-@section('title', 'Home | ' . $_ENV['APP_NAME'])
+@section('title', 'Register | ' . $_ENV['APP_NAME'])
 
 @section('content')
 

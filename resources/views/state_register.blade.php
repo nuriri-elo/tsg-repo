@@ -28,11 +28,61 @@
                     <form action="{{route('handleRegistration')}}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <input name="reg_type" value="leader" type="hidden">
-                        @if($request->input('type') == 'state')
+                       
+                        <div class="mb-3">
+                            <label for="org-name" class="form-label">Name of Organization</label>
+                            <input type="text" class="form-control" id="org-name" name="orgName" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="org-hqtr" class="form-label">Organization HDQTR</label>
+                            <input type="text" class="form-control" id="org-hqtr" name="orgHeadquarter" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="org-address" class="form-label">Address of Organization</label>
+                            <input type="text" class="form-control" id="org-address" name="orgAddress" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Full Name of Leader</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            @php
+                                if(isset($request->designation)){
+                                    $designation = $request->designation;
+                                }else{
+                                    $designation = null;
+                                }
+                            @endphp
+                            <label for="position" class="form-label">Designation of Leader</label>
+                            <input type="text" name="position" value="{{$designation}}" class="form-control" id="position" required>
+                        </div>
+
+                        @if($request->input('type') == 'zone')
+                        <input name="zone" value="{{ $state }}" type="hidden">
+                        @else
+                        <div class="mb-3">
+                            <label for="zone" class="form-label">Geo Political Zone</label>
+                            <select name="zone" class="form-select" id="zone">
+                                <option value="">Select Geopolitical Zone</option>
+                                <option value="North Central">North Central</option>
+                                <option value="North East">North East</option>
+                                <option value="North West">North West</option>
+                                <option value="South East">South East</option>
+                                <option value="South South">South South</option>
+                                <option value="South West">South West</option>
+                            </select>
+                        </div>
+                        @endif
+
+                         @if($request->input('type') == 'state' && !isset($request->designation))
                         <input name="state" value="{{ $state }}" type="hidden">
                         @else
                         <div class="mb-3">
-                            <label class="form-label">State</label>
+                            <label class="form-label">State of Origin</label>
                             <select name="state" class="form-select" id="state">
                                 <option value="">Select State</option>
                                 <option value="Abia">Abia</option>
@@ -75,86 +125,39 @@
                             </select>
                         </div>
                         @endif
-                        <div class="mb-3">
-                            <label for="org-name" class="form-label">Name of Organization</label>
-                            <input type="text" class="form-control" id="org-name" name="orgName" required>
-                        </div>
 
                         <div class="mb-3">
-                            <label for="org-hqtr" class="form-label">Organization HDQTR</label>
-                            <input type="text" class="form-control" id="org-hqtr" name="orgHeadquarter" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="org-address" class="form-label">Address of Organization</label>
-                            <input type="text" class="form-control" id="org-address" name="orgAddress" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="name" class="form-label">Full Name of Leader</label>
-                            <input type="text" class="form-control" id="name" name="name" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="position" class="form-label">Designation of Leader</label>
-                            <select name="position" class="form-select" id="position">
-                                <option value=""></option>
-                                <option value="Chairman">Chairman</option>
-                                <option value="National Coordinator">National Coordinator</option>
-                                <option value="Director General">Director General</option>
-                                <option value="Others">Others</option>
-                            </select>
-                        </div>
-
-                        @if($request->input('type') == 'zone')
-                        <input name="zone" value="{{ $state }}" type="hidden">
-                        @else
-                        <div class="mb-3">
-                            <label for="zone" class="form-label">Geo Political Zone</label>
-                            <select name="zone" class="form-select" id="zone">
-                                <option value="">Select Geopolitical Zone</option>
-                                <option value="North Central">North Central</option>
-                                <option value="North East">North East</option>
-                                <option value="North West">North West</option>
-                                <option value="South East">South East</option>
-                                <option value="South South">South South</option>
-                                <option value="South West">South West</option>
-                            </select>
-                        </div>
-                        @endif
-
-                        <div class="mb-3">
-                            <label for="lga" class="form-label">LGA</label>
+                            <label for="lga" class="form-label">LGA of Origin</label>
                             <input type="text" class="form-control" id="lga" name="lga" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="ward" class="form-label">Ward</label>
+                            <label for="ward" class="form-label">Ward of Leader</label>
                             <input type="text" class="form-control" id="ward" name="ward" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="tel" class="form-label">Phone Number</label>
+                            <label for="tel" class="form-label">Phone Number of Leader</label>
                             <input type="tel" class="form-control" id="tel" name="tel" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="location" class="form-label">Current Location</label>
+                            <label for="location" class="form-label">Current Location of leader</label>
                             <input type="text" class="form-control" id="location" name="location" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
+                            <label for="email" class="form-label">Email of leader</label>
                             <input type="email" class="form-control" id="email" name="email">
                         </div>
 
                         <div class="mb-3">
-                            <label for="voter_card" class="form-label">Upload Voter's Card (Image only)</label>
-                            <input type="file" class="form-control" id="voter_card" name="voter_card" required>
+                            <label for="voter_card" class="form-label">Voter's Card ID</label>
+                            <input type="text" class="form-control" id="voter_card" name="voter_card" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="location" class="form-label">Password</label>
+                            <label for="location" class="form-label">Password(at least 8 characters long)</label>
                             <input type="password" class="form-control" id="password" name="password" required>
                         </div>
 

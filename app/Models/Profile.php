@@ -6,6 +6,20 @@ use Illuminate\Database\Eloquent\Model;
 
 class Profile extends Model
 {
+    protected $fillable = [
+        'user_id',
+        'state',
+        'lga',
+        'ward',
+        'vid',
+        'address',
+        'zone',
+        'organization',
+        'headquarter',
+        'org_address',
+        'position'
+    ];
+
     public function user()
     {
         return $this->belongsTo(User::class);
