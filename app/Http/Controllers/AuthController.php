@@ -17,8 +17,8 @@ class AuthController extends Controller
 {
     public function register(){
         $info = Setting::first();
-        $orgs = Profile::whereNotNull('org_name')
-        ->distinct('org_name')
+        $orgs = Profile::whereNotNull('organization')
+        ->distinct('organization')
         ->get();
         return view('auth.register', compact('info', 'orgs'));
     }
