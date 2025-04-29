@@ -228,6 +228,36 @@
                 });
             }
         }
+
+        function unblock(id)
+        {
+            var url = '/dashboard/approve-member/' + id;
+            if(confirm("Are you sure you want to approve this account?")){
+                $.get(url, function(response, status){
+                    response = JSON.parse(response);
+                    if(response.status == 'success'){
+                        Swal.fire('info', response.message, 'success');
+                    }else{
+                        Swal.fire('error', response.message, 'error');
+                    }
+                });
+            }
+        }
+
+        function block(id)
+        {
+            var url = '/dashboard/disapprove-member/' + id;
+            if(confirm("Are you sure you want to disapprove this account?")){
+                $.get(url, function(response, status){
+                    response = JSON.parse(response);
+                    if(response.status == 'success'){
+                        Swal.fire('info', response.message, 'success');
+                    }else{
+                        Swal.fire('error', response.message, 'error');
+                    }
+                });
+            }
+        }
     </script>
 @endpush
 
