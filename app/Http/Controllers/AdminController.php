@@ -148,7 +148,7 @@ class AdminController extends Controller
                         </tr>
                         <tr>
                             <th>State:</th>
-                            <td>'.$member->profile->state.'</td>
+                            <td>'.($member->profile ? $member->profile->state : null).'</td>
                         </tr>
                         <tr>
                             <th>Role:</th>
@@ -156,11 +156,11 @@ class AdminController extends Controller
                         </tr>
                         <tr>
                             <th>Organization:</th>
-                            <td>'.ucfirst($member->profile->organization).'</td>
+                            <td>'.ucfirst($member->profile ? $member->profile->organization : null).'</td>
                         </tr>
                         <tr>
                             <th>Position:</th>
-                            <td>'.ucfirst($member->profile->position).'</td>
+                            <td>'.ucfirst($member->profile ? $member->profile->position : null).'</td>
                         </tr>
                         <tr>
                             <th>Date Joined:</th>
