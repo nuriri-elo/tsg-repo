@@ -42,6 +42,21 @@
                     <h2 class="h3 mb-3 fw-normal text-center">Please Register</h2>
                     <input name="reg_type" value="member" type="hidden">
                     <div class="row">
+
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Name of Organization</label>
+                                <select class="form-select" id="organization" name="organization" required>
+                                    <option></option>
+                                    @if($orgs)
+                                        @foreach($orgs as $org)
+                                        <option value="{{$org->organization}}">{{$org->organization}}</option>
+                                        @endforeach
+                                    @endif
+                                </select>
+                            </div>
+                        </div>
+
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="name" class="form-label">Full Name</label>
@@ -145,26 +160,12 @@
                             </div>
                         </div>
 
-                        <div class="col-md-12">
+                        <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="voter_card" class="form-label">Voter's Card ID</label>
                                 <input type="text" class="form-control" id="voter_card" name="voter_card" required>
                             </div>
                         </div>
-
-                        {{-- <div class="col-md-6">
-                            <div class="mb-3">
-                                <label for="location" class="form-label">Password</label>
-                                <input type="password" class="form-control" id="password" name="password" required>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label for="location" class="form-label">Confirm Password</label>
-                                <input type="password" class="form-control" id="cpassword" name="password_confirmation" required>
-                            </div>
-                        </div> --}}
                     </div>
 
                     <div class="row">

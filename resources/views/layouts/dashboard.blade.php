@@ -94,7 +94,7 @@
                             </a>
                         </li>
 
-                        @if(auth()->user()->role != 'member' && auth()->user()->role != 'leader')
+                        @if(auth()->user()->role == 'admin' || auth()->user()->role == 'super admin')
                         <li>
                             <a href="{{route('admin.users')}}">
                                 <i class="ri-user-6-fill"></i><span>Admins</span>
@@ -112,19 +112,6 @@
                                 <i class="ri-team-fill"></i><span>Members</span>
                             </a>
                         </li>
-
-                        @endif
-
-
-
-                        @if(auth()->user()->role == 'leader')
-                        <li>
-                            <a href="{{route('admin.teams')}}">
-                                <i class="ri-team-fill"></i>
-                                <span>My Team</span>
-                            </a>
-                        </li>
-                        @endif
 
                         <li>
                             <a href="{{route('admin.images')}}">
@@ -155,32 +142,43 @@
                             </ul>
                         </li>
 
-                        @if(auth()->user()->role != 'member')
-                        <li>
+                        {{-- <li>
                             <a href="{{route('admin.pages')}}">
                                 <i class="ri-file-4-fill"></i>
                                 <span>Pages</span>
                             </a>
-                        </li>
+                        </li> --}}
 
-                        <li>
+                        {{-- <li>
                             <a href="{{route('admin.sliders')}}">
                                 <i class="la la-files-o"></i><span>Hero Section</span>
                             </a>
-                        </li>
+                        </li> --}}
 
+                        @endif
+
+                        @if(auth()->user()->role == 'leader')
+                        <li>
+                            <a href="{{route('admin.teams')}}">
+                                <i class="ri-team-fill"></i>
+                                <span>My Team</span>
+                            </a>
+                        </li>
+                        @endif
+
+                        @if(auth()->user()->role != 'member')
                         {{-- <li>
                             <a href="{{route('admin.faqs')}}">
                                 <i class="la la-files-o"></i><span>FAQs</span>
                             </a>
                         </li> --}}
 
-                        <li>
+                        {{-- <li>
                             <a href="{{route('admin.settings')}}">
                                 <i class="la la-file-text-o"></i>
                                 <span>Site Info</span>
                             </a>
-                        </li>
+                        </li> --}}
                         @endif
 
                         <li class="vertical-header"></li>

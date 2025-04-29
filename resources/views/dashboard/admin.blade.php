@@ -107,6 +107,7 @@
                     </div>
                 </div>
                 <!-- End col -->
+                @if(auth()->user()->role == 'admin' || auth()->user()->role == 'super admin')
                 <!-- Start col -->
                 <div class="col-lg-12 col-xl-3">
                     <div class="card m-b-30 border-success">
@@ -123,8 +124,9 @@
                     </div>
                 </div>
                 <!-- End col -->
+
                 <!-- Start col -->
-                <div class="col-lg-12 col-xl-3">
+                {{-- <div class="col-lg-12 col-xl-3">
                     <div class="card m-b-30 border-warning">
                         <div class="card-header">
                             <h5 class="card-title mb-0">Mail Subscribers</h5>
@@ -137,11 +139,13 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> --}}
                 <!-- End col -->
+                @endif
             </div>
             <!-- End row -->
 
+            @if(auth()->user()->role == 'admin' || auth()->user()->role == 'super admin')
             <!-- Start row -->
             <div class="row mt-4">
                 <!-- Start col -->
@@ -225,6 +229,7 @@
                 <!-- End col -->
             </div>
             <!-- End row -->
+            @endif
         </div>
 
     </div>

@@ -17,7 +17,10 @@ class AuthController extends Controller
 {
     public function register(){
         $info = Setting::first();
-        return view('auth.register', compact('info'));
+        $orgs = Profile::whereNotNull('organization')
+        ->distinct('organization')
+        ->get();
+        return view('auth.register', compact('info', 'orgs'));
     }
 
     public function handleRegistration(Request $request)
@@ -27,7 +30,7 @@ class AuthController extends Controller
             $validatedData = $request->validate([
                 'email' => 'required|email|unique:users,email',
                 'tel' => 'required|string|unique:users,phone',
-                // 'password' => 'required|min:8|confirmed',
+                'password' => 'nullable|min:8|confirmed',
                 'name' => 'required|min:3|max:50',
                 'voter_card' => 'required|string',
             ]);
@@ -35,7 +38,7 @@ class AuthController extends Controller
             $user = new User();
             $user->email = $validatedData['email'];
             $user->phone = $validatedData['tel'];
-            $user->password = Hash::make('password');
+            $user->password = Hash::make($validatedData['password']);
             $user->name = $validatedData['name'];
             if($request->reg_type == 'leader')
             {
@@ -74,6 +77,8 @@ class AuthController extends Controller
                 $profile->organization = $request->orgName;
                 $profile->headquarter = $request->orgHeadquarter;
                 $profile->org_address = $request->orgAddress;
+            }else{
+                $profile->organization = $request->organization;
             }
 
             $profile->save();
