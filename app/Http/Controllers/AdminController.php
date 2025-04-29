@@ -84,7 +84,7 @@ class AdminController extends Controller
         <p><b>Click here to login:</b> <a href="'.$_ENV['APP_URL'].'/login">Login</a></p>';
 
         try{
-            Mail::to($user->email)->send(new Notification($user, $message));
+            Mail::to($user->email)->send(new Notification($message));
             $response['status'] = 'success';
             $response['message'] = 'Approved successfully!';
         }catch(\Exception $e){
@@ -104,7 +104,7 @@ class AdminController extends Controller
         $message = '<p>We regret to inform you that your account has been disapproved. You can contact us if you think this is an error.<br>';
 
         try{
-            Mail::to($user->email)->send(new Notification($user, $message));
+            Mail::to($user->email)->send(new Notification($message));
             $response['status'] = 'success';
             $response['message'] = 'Account disapproved successfully!';
         }catch(\Exception $e){
@@ -153,6 +153,10 @@ class AdminController extends Controller
                         <tr>
                             <th>Role:</th>
                             <td>'.ucfirst($member->role).'</td>
+                        </tr>
+                        <tr>
+                            <th>Organization:</th>
+                            <td>'.ucfirst($member->profile->organization).'</td>
                         </tr>
                         <tr>
                             <th>Position:</th>
@@ -215,6 +219,10 @@ class AdminController extends Controller
                         <tr>
                             <th>Role:</th>
                             <td>'.ucfirst($member->role).'</td>
+                        </tr>
+                        <tr>
+                            <th>Organization:</th>
+                            <td>'.ucfirst($member->profile->organization).'</td>
                         </tr>
                         <tr>
                             <th>Position:</th>

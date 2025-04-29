@@ -77,6 +77,8 @@ class AuthController extends Controller
                 $profile->organization = $request->orgName;
                 $profile->headquarter = $request->orgHeadquarter;
                 $profile->org_address = $request->orgAddress;
+            }else{
+                $profile->organization = $request->organization;
             }
 
             $profile->save();

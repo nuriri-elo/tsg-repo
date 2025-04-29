@@ -62,7 +62,7 @@ class ProfileController extends Controller
             $validatedData = $request->validate([
                 'phone' => 'required|string|unique:users,phone,' . $request->user_id,
                 'name' => 'required|min:3|max:50',
-                'voter_card' => 'nullable|string',
+                'voter_card' => 'required|string',
             ]);
 
             // Get the user

@@ -65,7 +65,7 @@
 
                                 <div class="form-group mb-2">
                                     <label>Phone:</label>
-                                    <input type="text" name="tel" value="{{$profile->user->phone}}" class="form-control">
+                                    <input type="text" name="phone" value="{{$profile->user->phone}}" class="form-control">
                                 </div>
 
                                 <div class="form-group mb-2">
@@ -89,8 +89,8 @@
                                 </div>
 
                                 <div class="form-group mb-2">
-                                    <label for="voter_card" class="form-label">New Voter's Card (Image only)</label>
-                                    <input type="file" class="form-control" id="voter_card" name="voter_card">
+                                    <label for="voter_card" class="form-label">Voter's Card ID</label>
+                                    <input type="text" class="form-control" value="{{$profile->vid}}" id="voter_card" name="voter_card" required>
                                 </div>
 
                                 <div class="form-group mb-2">
@@ -103,16 +103,6 @@
             </div>
             <!-- End col -->
 
-            <div class="col-lg-5">
-                <div class="card m-b-30">
-                    <div class="card-header">
-                        <h5 class="card-title">Uploaded Voters ID</h5>
-                    </div>
-                    <div class="card-body">
-                        <img src="{{ asset('storage/members_ids/'.$profile->vid) }}" class="img-fluid">
-                    </div>
-                </div>
-            </div>
         </div>
         <!-- End row -->
 
