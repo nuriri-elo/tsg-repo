@@ -94,6 +94,7 @@ class ProfileController extends Controller
             $profile->zone = $request->zone;
 
             $profile->vid = $request->voter_card;
+            $profile->position = $request->position;
 
             // $profile->organization = $request->orgName;
             // $profile->headquarter = $request->orgHeadquarter;
