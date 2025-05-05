@@ -89,6 +89,11 @@
                                 </div>
 
                                 <div class="form-group mb-2">
+                                    <label>Position</label>
+                                    <input type="text" name="position" value="{{$profile->position}}" class="form-control" required="required">
+                                </div>
+
+                                <div class="form-group mb-2">
                                     <label for="voter_card" class="form-label">Voter's Card ID</label>
                                     <input type="text" class="form-control" value="{{$profile->vid}}" id="voter_card" name="voter_card" required>
                                 </div>
