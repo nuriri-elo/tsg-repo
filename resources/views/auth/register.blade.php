@@ -179,9 +179,9 @@
                         {{ Session::get('error') }}
                     </div>
                 @endif
-                <div class="row text-center mt-3">
+                {{-- <div class="row text-center mt-3">
                     <p>Already signed up? Click <a href="{{ route('login') }}">HERE</a> to login</p>
-                </div>
+                </div> --}}
             </div>
         </div>
     </main>
