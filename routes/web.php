@@ -49,10 +49,12 @@ Route::group(['middleware' => 'guest'], function () {
         Route::get('/verify-account/{email}/{password}', 'verifyAccount');
         Route::post('/register', 'handleRegistration')->name('handleRegistration');
         Route::post('/login', 'handleLogin');
-        Route::post('/forgot-password', 'forgotPassword');
-        Route::post('/secure-otp', 'validateOtp');
+        Route::post('/forgot-password', 'handleForgotPassword')->name('password.email');
+        Route::get('/secure-otp', 'validateOtp');
+        Route::post('/secure-otp', 'handleValidateOtp')->name('otp.verify');
         Route::post('/verify-account/{email}/{password}', 'handleVerification');
-        Route::post('/new-password', 'newPassword')->name('newPassword');
+        Route::get('/new-password', 'newPassword')->name('password.confirm');
+        Route::post('/new-password', 'handleNewPassword')->name('newPassword');
     });
 });
 
