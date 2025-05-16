@@ -97,7 +97,7 @@
                 </div>
             @endif
             <div class="row text-center mt-3">
-                <p>Forgot password? Click <a href="#">HERE</a></p>
+                <p>Forgot password? Click <a href="{{route('forgotPassword')}}">HERE</a></p>
             </div>
         </div>
     </main>

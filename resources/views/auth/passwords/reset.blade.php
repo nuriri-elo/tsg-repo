@@ -1,65 +1,42 @@
-@extends('layouts.app')
+@extends('layouts.auth')
+
+@section('title', 'Reset Password | ' . $_ENV['APP_NAME'])
 
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Reset Password') }}</div>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 mt-4">
+                <div class="card">
+                    <div class="card-header">{{ __('Reset Password') }}</div>
 
-                <div class="card-body">
-                    <form method="POST" action="{{ route('password.update') }}">
-                        @csrf
-
-                        <input type="hidden" name="token" value="{{ $token }}">
-
-                        <div class="row mb-3">
-                            <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('Email Address') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ $email ?? old('email') }}" required autocomplete="email" autofocus>
-
-                                @error('email')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
+                    <div class="card-body">
+                        @if (Session::has('success'))
+                            <div class="alert alert-success m-2" role="alert">
+                                {{ Session::get('success') }}
                             </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="password" class="col-md-4 col-form-label text-md-end">{{ __('Password') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password">
-
-                                @error('password')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
+                        @endif
+                        <form action="" method="post">
+                            @csrf
+                            <div class="row text-center">
+                                <a href="{{ route('home.index') }}" class="logo">
+                                    <img src="{{ asset('assets/img/tsg-logo.png') }}" class="img-fluid m-auto text-center" style="height: 70px" alt="logo">
+                                </a>
                             </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="password-confirm" class="col-md-4 col-form-label text-md-end">{{ __('Confirm Password') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password">
+                            <p class="mb-4 text-center mt-2">Enter the OTP that was sent to your email</p>
+                            <div class="form-group mb-3">
+                                <label class="form-label">Six-digit OTP</label>
+                                <input type="number" name="otp" class="form-control" id="otp">
                             </div>
-                        </div>
-
-                        <div class="row mb-0">
-                            <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Reset Password') }}
-                                </button>
+                            <button type="submit" class="btn btn-sm btn-success btn-lg btn-block font-18">Proceed</button>
+                        </form>
+                        @if (Session::has('error'))
+                            <div class="alert alert-danger m-2" role="alert">
+                                {{ Session::get('error') }}
                             </div>
-                        </div>
-                    </form>
+                        @endif
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 @endsection
