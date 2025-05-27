@@ -28,36 +28,41 @@ class AuthController extends Controller
     public function handleRegistration(Request $request)
     {
         try{
-            // Validate the incoming request data
-            $validatedData = $request->validate([
-                'email' => 'required|email|unique:users,email',
-                'tel' => 'required|string|unique:users,phone',
-                'password' => 'nullable|min:8|confirmed',
-                'name' => 'required|min:3|max:50',
-                'voter_card' => 'required|string',
-            ]);
 
             $user = new User();
-            $user->email = $validatedData['email'];
-            $user->phone = $validatedData['tel'];
-            $user->password = Hash::make($validatedData['password']);
-            $user->name = $validatedData['name'];
+
             if($request->reg_type == 'leader')
             {
+                $validatedData = $request->validate([
+                    'email' => 'required|email|unique:users,email',
+                    'tel' => 'required|string|unique:users,phone',
+                    'password' => 'nullable|min:8|confirmed',
+                    'name' => 'required|min:3|max:50',
+                    'voter_card' => 'required|string',
+                ]);
+
                 $user->role = 'leader';
             }else{
+                $validatedData = $request->validate([
+                    'email' => 'required|email|unique:users,email',
+                    'tel' => 'required|string|unique:users,phone',
+                    'name' => 'required|min:3|max:50',
+                    'voter_card' => 'required|string',
+                ]);
                 $user->role = 'member';
             }
+
+            $user->email = $validatedData['email'];
+            $user->phone = $validatedData['tel'];
+            if($request->reg_type == 'leader')
+            {
+                $user->password = Hash::make($validatedData['password']);
+            }else{
+                $user->password = Hash::make(ucfirst(uniqid()));
+            }
+            $user->name = $validatedData['name'];
+
             $user->isBlocked = true;
-
-            // Upload voter's card
-            // $image = $request->file('voter_card');
-            // $imageName = uniqid() . '.' . $image->extension();
-
-            // Store the image in public storage
-            // if (!$image->storeAs('members_ids', $imageName, 'public')) {
-            //     return back()->with('error', 'Image upload failed. Please try again.');
-            // }
 
             if (!$user->save()) {
                 return back()->with('error', 'Registration failed. Please try again.');
