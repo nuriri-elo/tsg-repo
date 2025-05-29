@@ -43,7 +43,7 @@ class TeamController extends Controller
                 'email' => 'required|email|unique:users,email',
                 'tel' => 'required|string|unique:users,phone',
                 'name' => 'required|min:3|max:50',
-                'voter_card' => 'required|string|min:19|max:19',
+                'voter_card' => 'required|string|min:19|max:21',
             ]);
 
             $password = ucfirst(strtoupper(uniqid()));
