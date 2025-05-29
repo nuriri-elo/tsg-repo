@@ -38,7 +38,7 @@ class AuthController extends Controller
                     'tel' => 'required|string|unique:users,phone',
                     'password' => 'nullable|min:8|confirmed',
                     'name' => 'required|min:3|max:50',
-                    'voter_card' => 'required|string',
+                    'voter_card' => 'required|string|min:19|max:21',
                 ]);
 
                 $user->role = 'leader';
@@ -47,7 +47,7 @@ class AuthController extends Controller
                     'email' => 'required|email|unique:users,email',
                     'tel' => 'required|string|unique:users,phone',
                     'name' => 'required|min:3|max:50',
-                    'voter_card' => 'required|string|min:19|max:19',
+                    'voter_card' => 'required|string|min:19|max:21',
                 ]);
                 $user->role = 'member';
             }
