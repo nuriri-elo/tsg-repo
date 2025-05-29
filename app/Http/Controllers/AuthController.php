@@ -47,9 +47,18 @@ class AuthController extends Controller
                     'email' => 'required|email|unique:users,email',
                     'tel' => 'required|string|unique:users,phone',
                     'name' => 'required|min:3|max:50',
-                    'voter_card' => 'required|string',
+                    'voter_card' => 'required|string|min:19|max:19',
                 ]);
                 $user->role = 'member';
+            }
+
+            if($request->reg_type == 'leader')
+            {
+                if(!Profile::where('organization', $request->orgName)->exists()){
+
+                }else{
+                    return back()->with('error', 'Registration failed. Organization name already exists!');
+                }
             }
 
             $user->email = $validatedData['email'];
