@@ -29,19 +29,21 @@
         <div class="col-lg-2 col-md-3 footer-links">
           <h4>Useful Links</h4>
           <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About us</a></li>
-            <li><a href="#">Faq</a></li>
-            <li><a href="#">PBAT Archievements</a></li>
-            <li><a href="{{route('home.blog')}}">Blog</a></li>
+            <li><a href="{{ url('/') }}" class="{{ request()->is('/') ? 'active' : '' }}">Home</a></li>
+            <li><a href="{{ route('about') }}" class="{{ request()->is('about') ? 'active' : '' }}">About us</a></li>
+            <li><a href="{{ route('faq') }}" class="{{ request()->is('faq') ? 'active' : '' }}">Faq</a></li>
+            <li><a href="{{ route('home.pbat') }}" class="{{ request()->is('pbat') ? 'active' : '' }}">PBAT Archievements</a></li>
+            <li><a href="{{ route('home.blog') }}" class="{{ request()->is('blog') ? 'active' : '' }}">Blog</a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
           <h4>Registrations</h4>
           <ul>
-            <li><a href="#">Individual Registration</a></li>
-            <li><a href="#">Group Registration</a></li>
+            <li><a href="{{ route('individual.register') }}" class="{{ request()->is('individual') ? 'active' : '' }}">Individual Registration</a></li>
+            <li><a href="{{ url('nationals') }}" class="{{ request()->is('nationals') ? 'active' : '' }}">National</a></li>
+            <li><a href="{{ url('sub-nationals') }}" class="{{ request()->is('sub-nationals') ? 'active' : '' }}">Sub-National</a></li>
+            <li><a href="{{ url('region') }}" class="{{ request()->is('region') ? 'active' : '' }}">Regions</a></li>
           </ul>
         </div>
 
