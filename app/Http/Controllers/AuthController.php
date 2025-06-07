@@ -54,10 +54,10 @@ class AuthController extends Controller
 
             if($request->reg_type == 'leader')
             {
-                if(!Profile::where('organization', $request->orgName)->exists()){
+                if(!Profile::where('organization', trim($request->orgName))->exists()){
 
                 }else{
-                    return back()->with('error', 'Registration failed. Organization name already exists!');
+                    return back()->with('error', 'Registration failed. Organization leader already exists!');
                 }
             }
 
@@ -90,11 +90,11 @@ class AuthController extends Controller
 
             if($request->reg_type == 'leader')
             {
-                $profile->organization = $request->orgName;
+                $profile->organization = trim($request->orgName);
                 $profile->headquarter = $request->orgHeadquarter;
                 $profile->org_address = $request->orgAddress;
             }else{
-                $profile->organization = $request->organization;
+                $profile->organization = trim($request->organization);
             }
 
             $profile->save();
