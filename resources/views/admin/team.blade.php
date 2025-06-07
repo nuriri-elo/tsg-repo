@@ -105,7 +105,7 @@
                         <div class="col-md-12">
                             <div class="mb-3">
                                 <label for="org-name" class="form-label">Name of Organization</label>
-                                <input type="text" class="form-control" value="{{auth()->user()->profile->organization}}" id="org-name" name="orgName" required>
+                                <input type="text" class="form-control" value="{{trim(auth()->user()->profile->organization)}}" id="org-name" name="orgName" required>
                             </div>
                         </div>
                         <div class="col-md-12">
