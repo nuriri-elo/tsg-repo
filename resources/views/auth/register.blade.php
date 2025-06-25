@@ -50,7 +50,7 @@
                                     <option></option>
                                     @if($orgs)
                                         @foreach($orgs as $org)
-                                        <option value="{{$org->organization}}">{{$org->organization}}</option>
+                                        <option value="{{trim($org->organization)}}">{{trim($org->organization)}}</option>
                                         @endforeach
                                     @endif
                                 </select>
