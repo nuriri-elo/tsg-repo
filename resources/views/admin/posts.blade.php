@@ -1,6 +1,6 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Admin | DarlCreativeHub')
+@section('title', 'Admin | '.$_ENV['APP_NAME'])
 
 @section('content')
 
