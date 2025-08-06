@@ -13,7 +13,8 @@
         <nav class="breadcrumbs">
           <ol>
             <li><a href="{{route('home.index')}}">Home</a></li>
-            <li class="current">{{$post->title}}</li>
+            <li><a href="{{route('home.blog')}}">Blog</a></li>
+            <li class="current">{{substr($post->title, 0, 25)}}...</li>
           </ol>
         </nav>
       </div>
@@ -56,12 +57,6 @@
                     <li><a href="#">{{$post->category ? $post->category->title : null}}</a></li>
                   </ul>
 
-                  {{-- <i class="bi bi-tags"></i>
-                  <ul class="tags">
-                    <li><a href="#">Creative</a></li>
-                    <li><a href="#">Tips</a></li>
-                    <li><a href="#">Marketing</a></li>
-                  </ul> --}}
                 </div><!-- End meta bottom -->
 
               </article>

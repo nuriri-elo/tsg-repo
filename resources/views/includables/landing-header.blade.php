@@ -2,7 +2,7 @@
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
 
         <a href="{{route('home.index')}}" class="logo d-flex align-items-center me-auto">
-            <img src="assets/img/tsg-logo.png" alt="">
+            <img src="{{asset('assets/img/tsg-logo.png')}}" alt="">
             <h1 class="sitename">TSG</h1>
         </a>
 

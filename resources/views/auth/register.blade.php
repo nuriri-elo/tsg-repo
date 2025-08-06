@@ -170,7 +170,9 @@
                         </div>
                     </div>
 
-                    <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
+                    <div class="col-md-6 mb-2">
+                        <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
+                    </div>
 
                     <div class="row">
                         <div class="col-md-12 mb-3">

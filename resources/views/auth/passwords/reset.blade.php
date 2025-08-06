@@ -10,6 +10,13 @@
                     <div class="card-header">{{ __('Reset Password') }}</div>
 
                     <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-6 m-auto text-center">
+                                <a href="{{route('home.index')}}">
+                                    <img src="assets/img/tsg-logo.png" alt="logo" class="img-fluid m-auto" style="height: 70px">
+                                </a>
+                            </div>
+                        </div>
                         @if (Session::has('success'))
                             <div class="alert alert-success m-2" role="alert">
                                 {{ Session::get('success') }}
@@ -17,11 +24,6 @@
                         @endif
                         <form action="" method="post">
                             @csrf
-                            <div class="row text-center">
-                                <a href="{{ route('home.index') }}" class="logo">
-                                    <img src="{{ asset('assets/img/tsg-logo.png') }}" class="img-fluid m-auto text-center" style="height: 70px" alt="logo">
-                                </a>
-                            </div>
                             <p class="mb-4 text-center mt-2">Enter the OTP that was sent to your email</p>
                             <div class="form-group mb-3">
                                 <label class="form-label">Six-digit OTP</label>
