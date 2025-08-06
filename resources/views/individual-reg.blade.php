@@ -73,6 +73,10 @@
                             <input type="password" class="form-control" id="cpassword" name="password_confirmation" required>
                         </div>
 
+                        <div class="mb-3">
+                            <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
+                        </div>
+
                         <button type="submit" class="btn btn-primary">Submit</button>
                     </form>
                 </div>

@@ -28,9 +28,11 @@
         <div class="row p-5">
             <div class="col-md-8 m-auto">
                 <div class="row text-center">
-                    <a href="{{route('home.index')}}" class="logo d-flex align-items-center me-auto">
-                        <img src="assets/img/tsg-logo.png" alt="logo" class="img-fluid m-auto" style="height: 70px">
-                    </a>
+                    <div class="col-md-6 m-auto text-center">
+                        <a href="{{route('home.index')}}">
+                            <img src="assets/img/tsg-logo.png" alt="logo" class="img-fluid m-auto" style="height: 70px">
+                        </a>
+                    </div>
                 </div>
                 @if (Session::has('success'))
                     <div class="alert alert-success m-2" role="alert">
@@ -166,6 +168,10 @@
                                 <input type="text" class="form-control" id="voter_card" name="voter_card" required>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="col-md-6 mb-2">
+                        <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
                     </div>
 
                     <div class="row">
