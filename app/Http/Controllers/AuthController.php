@@ -12,6 +12,7 @@ use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
@@ -40,6 +41,7 @@ class AuthController extends Controller
                     'password' => 'nullable|min:8|confirmed',
                     'name' => 'required|min:3|max:50',
                     'voter_card' => 'required|string|min:19|max:21',
+                    'g-recaptcha-response' => 'required',
                 ]);
 
                 $user->role = 'leader';
@@ -49,6 +51,7 @@ class AuthController extends Controller
                     'tel' => 'required|string|unique:users,phone',
                     'name' => 'required|min:3|max:50',
                     'voter_card' => 'required|string|min:19|max:21',
+                    'g-recaptcha-response' => 'required',
                 ]);
                 $user->role = 'member';
             }
@@ -60,6 +63,18 @@ class AuthController extends Controller
                 }else{
                     return back()->with('error', 'Registration failed. Organization leader already exists!');
                 }
+            }
+
+            $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+                'secret' => config('services.recaptcha.secret_key'),
+                'response' => $request->input('g-recaptcha-response'),
+                'remoteip' => $request->ip(),
+            ]);
+
+            $body = $response->json();
+
+            if (!$body['success']) {
+                return back()->withErrors(['captcha' => 'reCAPTCHA verification failed. Please try again.']);
             }
 
             $user->email = $validatedData['email'];

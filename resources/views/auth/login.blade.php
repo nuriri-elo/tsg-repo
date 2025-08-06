@@ -59,9 +59,11 @@
     <main class="container-fluid m-auto">
         <div class="col-md-6 m-auto mt-5">
             <div class="row text-center">
-                <a href="/" class="logo d-flex align-items-center">
-                    <img src="{{asset('assets/img/tsg-logo.png')}}" class="img-fluid m-auto" style="height: 70px" alt="logo">
-                </a>
+                <div class="col-md-6 m-auto text-center">
+                    <a href="{{route('home.index')}}">
+                        <img src="assets/img/tsg-logo.png" alt="logo" class="img-fluid m-auto" style="height: 70px">
+                    </a>
+                </div>
             </div>
             @if(Session::has('success'))
                 <div class="alert alert-success m-2 alert-dismissible fade show" role="alert">

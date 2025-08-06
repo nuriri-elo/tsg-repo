@@ -33,8 +33,9 @@
                     <img src="{{ asset('assets/img/hero-carousel/tsg3.png') }}" alt="">
                     <div class="carousel-container">
                         <h2>Leadership That Inspires Change</h2>
-                        <p>Dedicated to good governance, innovation, and national growth. With visionary leadership and collective effort,
-                             we can transform lives and communities for the better.</p>
+                        <p>Dedicated to good governance, innovation, and national growth. With visionary leadership and
+                            collective effort,
+                            we can transform lives and communities for the better.</p>
                         <!-- <a href="#featured-services" class="btn-get-started">Get Started</a> -->
                     </div>
                 </div><!-- End Carousel Item -->
@@ -118,7 +119,8 @@
                                     <div class="service-item d-flex position-relative h-100">
                                         <div class="row">
                                             <div class="col-md-2">
-                                                <img src="{{asset('storage/images/'.$rec->thumbnail)}}" alt="{{ $rec->thumbnail }}" class="img-fluid" />
+                                                <img src="{{ asset('storage/images/' . $rec->thumbnail) }}"
+                                                    alt="{{ $rec->thumbnail }}" class="img-fluid" />
                                             </div>
                                             <div class="col-md-8">
                                                 <h4 class="title"><a href="/b/{{ $rec->link }}"
@@ -163,15 +165,15 @@
                             @foreach ($events as $gallery)
                                 <div class="col-lg-4 col-md-6 portfolio-item isotope-item">
                                     <a href="/b/{{ $gallery->link }}">
-                                        <img src="{{ asset('storage/images/' . $gallery->thumbnail) }}"
-                                        class="img-fluid" alt="{{ $gallery->title }}">
-                                        <h5 class="text-center">{{$gallery->title}}</h5>
+                                        <img src="{{ asset('storage/images/' . $gallery->thumbnail) }}" class="img-fluid"
+                                            alt="{{ $gallery->title }}" style="height: 250px; object-fit: cover;">
+                                        <h5 class="text-center">{{ $gallery->title }}</h5>
                                     </a>
                                     <div class="portfolio-info">
                                         <h4>{{ $gallery->title }}</h4>
                                         <p>{{ $gallery->description }}</p>
                                         <a href="{{ asset('storage/images/' . $gallery->thumbnail) }}"
-                                            title="{{$gallery->title}}" data-gallery="portfolio-gallery-app"
+                                            title="{{ $gallery->title }}" data-gallery="portfolio-gallery-app"
                                             class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
                                     </div>
                                 </div><!-- End Portfolio Item -->
@@ -187,61 +189,71 @@
         </section><!-- /Portfolio Section -->
 
         <section class="renewed-hope-section text-white text-center py-5"
-    style="background: url('assets/img/renewed.png') no-repeat center center/cover; position: relative;">
+            style="background: url('assets/img/renewed.png') no-repeat center center/cover; position: relative;">
 
-    <!-- Dark Overlay -->
-    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6);"></div>
+            <!-- Dark Overlay -->
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6);">
+            </div>
 
-    <div class="container position-relative" style="z-index: 1;">
-        <p style="font-size: 35px; font-weight: 500; color: white;">Renewed Hope</p>
-        <div class="row">
-            <!-- Column 1 -->
-            <div class="col-md-4">
-                <div class="card bg-transparent border-0">
-                    <div class="card-body">
-                    <h4><p style="font-size: 25px; font-weight: 500; color: white;">Empowering the Youth</p></h4>
-                    <p style="font-size: 18px; font-weight: 500; color: white;">Creating opportunities for young people through education,
-                    skills development, and employment programs to secure a brighter future.</p>
+            <div class="container position-relative" style="z-index: 1;">
+                <p style="font-size: 35px; font-weight: 500; color: white;">Renewed Hope</p>
+                <div class="row">
+                    <!-- Column 1 -->
+                    <div class="col-md-4">
+                        <div class="card bg-transparent border-0">
+                            <div class="card-body">
+                                <h4>
+                                    <p style="font-size: 25px; font-weight: 500; color: white;">Empowering the Youth</p>
+                                </h4>
+                                <p style="font-size: 18px; font-weight: 500; color: white;">Creating opportunities for
+                                    young people through education,
+                                    skills development, and employment programs to secure a brighter future.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Column 2 -->
+                    <div class="col-md-4">
+                        <div class="card bg-transparent border-0">
+                            <div class="card-body">
+                                <h4>
+                                    <p style="font-size: 25px; font-weight: 500; color: white;">Economic Growth</p>
+                                </h4>
+                                <p style="font-size: 18px; font-weight: 500; color: white;">Strengthening our economy with
+                                    sustainable policies that support businesses, entrepreneurship,
+                                    and infrastructural development.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Column 3 -->
+                    <div class="col-md-4">
+                        <div class="card bg-transparent border-0">
+                            <div class="card-body">
+                                <h4>
+                                    <p style="font-size: 25px; font-weight: 500; color: white;">Inclusive Governance</p>
+                                </h4>
+                                <p style="font-size: 18px; font-weight: 500; color: white;">
+                                    Fostering transparency, accountability, and citizen participation to build a government
+                                    that truly serves the people.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-            <!-- Column 2 -->
-            <div class="col-md-4">
-                <div class="card bg-transparent border-0">
-                    <div class="card-body">
-                        <h4><p style="font-size: 25px; font-weight: 500; color: white;">Economic Growth</p></h4>
-                        <p style="font-size: 18px; font-weight: 500; color: white;">Strengthening our economy with sustainable policies that support businesses, entrepreneurship,
-                             and infrastructural development.</p>
-                    </div>
-                </div>
-            </div>
-            <!-- Column 3 -->
-            <div class="col-md-4">
-                <div class="card bg-transparent border-0">
-                    <div class="card-body">
-                        <h4><p style="font-size: 25px; font-weight: 500; color: white;">Inclusive Governance</p></h4>
-                        <p style="font-size: 18px; font-weight: 500; color: white;">
-                        Fostering transparency, accountability, and citizen participation to build a government
-                            that truly serves the people.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
 
-                <div class="card bg-transparent border-0 mt-5">
-                    <div class="card-body">
+            <div class="card bg-transparent border-0 mt-5">
+                <div class="card-body">
                     <a href="https://www.tinubusupportgroup.com/uploads/apc_renewed_hope.pdf">
-                        <h4><p style="font-size: 20px; font-weight: 500; color: yellow;">Download / View Renewed Hope PDF</p></h4></a>
+                        <h4>
+                            <p style="font-size: 20px; font-weight: 500; color: yellow;">Download / View Renewed Hope PDF
+                            </p>
+                        </h4>
+                    </a>
 
-                    </div>
                 </div>
+            </div>
 
-
-
-</section>
-
+        </section>
 
     </main>
 @endsection
