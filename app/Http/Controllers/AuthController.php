@@ -31,6 +31,18 @@ class AuthController extends Controller
     {
         try{
 
+            $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+                'secret' => config('services.recaptcha.secret_key'),
+                'response' => $request->input('g-recaptcha-response'),
+                'remoteip' => $request->ip(),
+            ]);
+
+            $body = $response->json();
+
+            if (!$body['success']) {
+                return back()->withErrors('error', 'reCAPTCHA verification failed. Please try again.');
+            }
+
             $user = new User();
 
             if($request->reg_type == 'leader')
@@ -63,18 +75,6 @@ class AuthController extends Controller
                 }else{
                     return back()->with('error', 'Registration failed. Organization leader already exists!');
                 }
-            }
-
-            $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
-                'secret' => config('services.recaptcha.secret_key'),
-                'response' => $request->input('g-recaptcha-response'),
-                'remoteip' => $request->ip(),
-            ]);
-
-            $body = $response->json();
-
-            if (!$body['success']) {
-                return back()->withErrors(['captcha' => 'reCAPTCHA verification failed. Please try again.']);
             }
 
             $user->email = $validatedData['email'];
