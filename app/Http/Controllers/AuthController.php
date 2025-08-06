@@ -30,7 +30,9 @@ class AuthController extends Controller
     public function handleRegistration(Request $request)
     {
         try{
-
+            if(!$request->has('g-recaptcha-response')) {
+                return back()->withErrors('error', 'reCAPTCHA verification is required.');
+            }
             $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
                 'secret' => config('services.recaptcha.secret_key'),
                 'response' => $request->input('g-recaptcha-response'),
