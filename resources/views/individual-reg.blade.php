@@ -72,7 +72,7 @@
                             <label for="location" class="form-label">Confirm Password</label>
                             <input type="password" class="form-control" id="cpassword" name="password_confirmation" required>
                         </div>
-
+                        <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
                         <button type="submit" class="btn btn-primary">Submit</button>
                     </form>
                 </div>
